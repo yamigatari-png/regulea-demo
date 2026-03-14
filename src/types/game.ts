@@ -128,7 +128,8 @@ export type Winner =
   | { type: "CURE"; by: 0 | 1 }
   | { type: "DECKOUT_WIN"; by: 0 | 1 }
   | { type: "DECKOUT_DRAW" }
-  | { type: "ASSIST_DR"; by: 0 | 1 };
+  | { type: "ASSIST_DR"; by: 0 | 1 }
+  | { type: "RETIRE"; by: 1 };
 
 /** 初期感染フェーズの段階 */
 export type InitStep = "p0" | "p1" | "done";

@@ -42,7 +42,7 @@ const IMG_BOOT_LOGO  = asset("assets/ui/boot_logo.webp");
 const IMG_TITLE_BG   = asset("assets/ui/title_bg.webp");
 const IMG_TITLE_LOGO = asset("assets/ui/title_logo.webp");
 const BGM_OPENING = asset("assets/bgm/オープニング.mp3");
-const SE_UI_TAP   = asset("assets/se/UI_TAP.wav");
+const SE_UI_TAP   = asset("assets/se/UI_TAP.mp3");
 const LS_AUDIO_UNLOCKED = "regulea_audio_unlocked_v1";
 const LS_ACTIVE_DECK_INDEX = "icg_active_deck_index_v1";
 const IMG_BABEL_BG = asset("assets/ui/babel_bg.webp");
@@ -52,6 +52,8 @@ const BABEL_SPECIAL_31 = "ASSIST_DR";
 const IMG_BABEL_BG_ENTER = withBase("assets/ui/babel_enter.webp");
 const IMG_BABEL_BG_30    = withBase("assets/ui/stage-B2.webp");
 const IMG_BABEL_BG_31    = withBase("assets/ui/stage-B3.webp");
+const IMG_BABEL_BG_30_back = withBase("assets/ui/stage-B2a.webp");
+const IMG_BABEL_BG_31_back = withBase("assets/ui/stage-B3a.webp");
 const IMG_BABEL_BG_LIST  = IMG_BABEL_BG_ENTER;
 
 // ===== Babel progress (end content) =====
@@ -398,11 +400,10 @@ type AIProfileDelta = Partial<Omit<AIProfile, "rollout_depth">> & {
 };
 
 const EASY_DELTA: AIProfileDelta = {
-  greed_infect: -0.25,
+  greed_infect: -0.35,
   use_severity: -0.25,
-  abx_aggression: -0.30,
+  abx_aggression: -0.35,
   denial_weight: -0.15,
-  randomness: +0.10,
 
   // ✅ 体感を「素直に弱い」に寄せたいなら入れる（不要なら消してOK）
   save_cost_for_abx: -0.15,
@@ -477,45 +478,45 @@ function getAIProfile(level: number): AIProfile {
   };
 
   switch (level) {
-  case 1:  return { ...base, greed_infect: 0.40, use_severity: 0.10, abx_aggression: 0.10, denial_weight: 0.05, randomness: 0.40 };
-  case 2:  return { ...base, greed_infect: 0.40, use_severity: 0.10, abx_aggression: 0.10, denial_weight: 0.05, randomness: 0.35 };
-  case 3:  return { ...base, greed_infect: 0.50, use_severity: 0.10, abx_aggression: 0.10, denial_weight: 0.05, randomness: 0.30 };
-  case 4:  return { ...base, greed_infect: 0.50, use_severity: 0.10, abx_aggression: 0.10, denial_weight: 0.05, randomness: 0.25 };
-  case 5:  return { ...base, greed_infect: 0.50, use_severity: 0.10, abx_aggression: 0.20, denial_weight: 0.05, randomness: 0.25 };
-  case 6:  return { ...base, greed_infect: 0.50, use_severity: 0.20, abx_aggression: 0.25, denial_weight: 0.05, randomness: 0.20 };
-  case 7:  return { ...base, greed_infect: 0.50, use_severity: 0.20, abx_aggression: 0.30, denial_weight: 0.05, randomness: 0.20 };
-  case 8:  return { ...base, greed_infect: 0.55, use_severity: 0.20, abx_aggression: 0.30, denial_weight: 0.05, randomness: 0.15 };
-  case 9:  return { ...base, greed_infect: 0.55, use_severity: 0.20, abx_aggression: 0.40, denial_weight: 0.05, randomness: 0.15 };
-  case 10: return { ...base, greed_infect: 0.55, use_severity: 0.30, abx_aggression: 0.50, denial_weight: 0.10, randomness: 0.10, rollout_depth: 1 };
-  case 11: return { ...base, greed_infect: 0.55, use_severity: 0.30, abx_aggression: 0.50, denial_weight: 0.20, randomness: 0.10, rollout_depth: 1 };
-  case 12: return { ...base, greed_infect: 0.60, use_severity: 0.30, abx_aggression: 0.50, denial_weight: 0.20, randomness: 0.10, rollout_depth: 1 };
-  case 13: return { ...base, greed_infect: 0.60, use_severity: 0.35, abx_aggression: 0.55, denial_weight: 0.20, randomness: 0.08, rollout_depth: 1 };
-  case 14: return { ...base, greed_infect: 0.60, use_severity: 0.35, abx_aggression: 0.55, denial_weight: 0.25, randomness: 0.08, rollout_depth: 1 };
-  case 15: return { ...base, greed_infect: 0.60, use_severity: 0.35, abx_aggression: 0.55, denial_weight: 0.25, randomness: 0.08, rollout_depth: 1 };
-  case 16: return { ...base, greed_infect: 0.60, use_severity: 0.35, abx_aggression: 0.55, denial_weight: 0.30, randomness: 0.08, rollout_depth: 1 };
-  case 17: return { ...base, greed_infect: 0.60, use_severity: 0.40, abx_aggression: 0.60, denial_weight: 0.30, randomness: 0.08, rollout_depth: 1 };
-  case 18: return { ...base, greed_infect: 0.65, use_severity: 0.40, abx_aggression: 0.60, denial_weight: 0.30, randomness: 0.05, rollout_depth: 1 };
-  case 19: return { ...base, greed_infect: 0.65, use_severity: 0.40, abx_aggression: 0.60, denial_weight: 0.30, randomness: 0.05, rollout_depth: 1 };
-  case 20: return { ...base, greed_infect: 0.65, use_severity: 0.40, abx_aggression: 0.60, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
-  case 21: return { ...base, greed_infect: 0.65, use_severity: 0.45, abx_aggression: 0.65, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
-  case 22: return { ...base, greed_infect: 0.65, use_severity: 0.45, abx_aggression: 0.65, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
-  case 23: return { ...base, greed_infect: 0.70, use_severity: 0.45, abx_aggression: 0.65, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
-  case 24: return { ...base, greed_infect: 0.70, use_severity: 0.45, abx_aggression: 0.65, denial_weight: 0.40, randomness: 0.05, rollout_depth: 1 };
-  case 25: return { ...base, greed_infect: 0.70, use_severity: 0.50, abx_aggression: 0.65, denial_weight: 0.40, randomness: 0.05, rollout_depth: 1 };
-  case 26: return { ...base, greed_infect: 0.70, use_severity: 0.50, abx_aggression: 0.70, denial_weight: 0.40, randomness: 0.05, rollout_depth: 1 };
-  case 27: return { ...base, greed_infect: 0.70, use_severity: 0.50, abx_aggression: 0.70, denial_weight: 0.40, randomness: 0.05, rollout_depth: 2 };
-  case 28: return { ...base, greed_infect: 0.70, use_severity: 0.50, abx_aggression: 0.70, denial_weight: 0.40, randomness: 0.05, rollout_depth: 2 };
-  case 29: return { ...base, greed_infect: 0.70, use_severity: 0.55, abx_aggression: 0.70, denial_weight: 0.45, randomness: 0.05, rollout_depth: 2 };
-  case 30: return { ...base, greed_infect: 0.70, use_severity: 0.55, abx_aggression: 0.70, denial_weight: 0.45, randomness: 0.05, rollout_depth: 2 };
-  case 31: return { ...base, greed_infect: 0.75, use_severity: 0.55, abx_aggression: 0.75, denial_weight: 0.45, randomness: 0.05, rollout_depth: 2 };
-  case 32: return { ...base, greed_infect: 0.75, use_severity: 0.55, abx_aggression: 0.75, denial_weight: 0.45, randomness: 0.05, rollout_depth: 2 };
-  case 33: return { ...base, greed_infect: 0.75, use_severity: 0.60, abx_aggression: 0.75, denial_weight: 0.45, randomness: 0.05, rollout_depth: 2 };
-  case 34: return { ...base, greed_infect: 0.75, use_severity: 0.60, abx_aggression: 0.75, denial_weight: 0.45, randomness: 0.05, rollout_depth: 2 };
-  case 35: return { ...base, greed_infect: 0.80, use_severity: 0.60, abx_aggression: 0.75, denial_weight: 0.50, randomness: 0.05, rollout_depth: 2 };
-  case 36: return { ...base, greed_infect: 0.80, use_severity: 0.60, abx_aggression: 0.75, denial_weight: 0.50, randomness: 0.00, rollout_depth: 2 };
-  case 37: return { ...base, greed_infect: 0.80, use_severity: 0.65, abx_aggression: 0.75, denial_weight: 0.50, randomness: 0.00, rollout_depth: 2 };
-  case 38: return { ...base, greed_infect: 0.80, use_severity: 0.65, abx_aggression: 0.75, denial_weight: 0.55, randomness: 0.00, rollout_depth: 2 };
-  case 39: return { ...base, greed_infect: 0.80, use_severity: 0.70, abx_aggression: 0.75, denial_weight: 0.55, randomness: 0.00, rollout_depth: 2 };
+  case 1:  return { ...base, greed_infect: 0.30, use_severity: 0.10, abx_aggression: 0.05, denial_weight: 0.05, randomness: 0.00 };
+  case 2:  return { ...base, greed_infect: 0.35, use_severity: 0.10, abx_aggression: 0.10, denial_weight: 0.05, randomness: 0.00 };
+  case 3:  return { ...base, greed_infect: 0.40, use_severity: 0.10, abx_aggression: 0.10, denial_weight: 0.05, randomness: 0.00 };
+  case 4:  return { ...base, greed_infect: 0.40, use_severity: 0.10, abx_aggression: 0.10, denial_weight: 0.05, randomness: 0.00 };
+  case 5:  return { ...base, greed_infect: 0.40, use_severity: 0.10, abx_aggression: 0.20, denial_weight: 0.05, randomness: 0.00 };
+  case 6:  return { ...base, greed_infect: 0.40, use_severity: 0.20, abx_aggression: 0.25, denial_weight: 0.05, randomness: 0.05 };
+  case 7:  return { ...base, greed_infect: 0.40, use_severity: 0.20, abx_aggression: 0.30, denial_weight: 0.05, randomness: 0.05 };
+  case 8:  return { ...base, greed_infect: 0.45, use_severity: 0.20, abx_aggression: 0.35, denial_weight: 0.05, randomness: 0.10 };
+  case 9:  return { ...base, greed_infect: 0.45, use_severity: 0.20, abx_aggression: 0.35, denial_weight: 0.05, randomness: 0.10 };
+  case 10: return { ...base, greed_infect: 0.45, use_severity: 0.30, abx_aggression: 0.40, denial_weight: 0.10, randomness: 0.10, rollout_depth: 1 };
+  case 11: return { ...base, greed_infect: 0.45, use_severity: 0.30, abx_aggression: 0.40, denial_weight: 0.20, randomness: 0.10, rollout_depth: 1 };
+  case 12: return { ...base, greed_infect: 0.50, use_severity: 0.30, abx_aggression: 0.40, denial_weight: 0.20, randomness: 0.10, rollout_depth: 1 };
+  case 13: return { ...base, greed_infect: 0.50, use_severity: 0.35, abx_aggression: 0.45, denial_weight: 0.20, randomness: 0.08, rollout_depth: 1 };
+  case 14: return { ...base, greed_infect: 0.50, use_severity: 0.35, abx_aggression: 0.45, denial_weight: 0.25, randomness: 0.08, rollout_depth: 1 };
+  case 15: return { ...base, greed_infect: 0.50, use_severity: 0.35, abx_aggression: 0.45, denial_weight: 0.25, randomness: 0.08, rollout_depth: 1 };
+  case 16: return { ...base, greed_infect: 0.50, use_severity: 0.35, abx_aggression: 0.45, denial_weight: 0.30, randomness: 0.08, rollout_depth: 1 };
+  case 17: return { ...base, greed_infect: 0.50, use_severity: 0.40, abx_aggression: 0.50, denial_weight: 0.30, randomness: 0.08, rollout_depth: 1 };
+  case 18: return { ...base, greed_infect: 0.55, use_severity: 0.40, abx_aggression: 0.50, denial_weight: 0.30, randomness: 0.05, rollout_depth: 1 };
+  case 19: return { ...base, greed_infect: 0.55, use_severity: 0.40, abx_aggression: 0.50, denial_weight: 0.30, randomness: 0.05, rollout_depth: 1 };
+  case 20: return { ...base, greed_infect: 0.55, use_severity: 0.40, abx_aggression: 0.50, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
+  case 21: return { ...base, greed_infect: 0.55, use_severity: 0.45, abx_aggression: 0.55, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
+  case 22: return { ...base, greed_infect: 0.55, use_severity: 0.45, abx_aggression: 0.55, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
+  case 23: return { ...base, greed_infect: 0.60, use_severity: 0.45, abx_aggression: 0.55, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
+  case 24: return { ...base, greed_infect: 0.60, use_severity: 0.45, abx_aggression: 0.55, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
+  case 25: return { ...base, greed_infect: 0.60, use_severity: 0.50, abx_aggression: 0.55, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
+  case 26: return { ...base, greed_infect: 0.60, use_severity: 0.50, abx_aggression: 0.60, denial_weight: 0.35, randomness: 0.05, rollout_depth: 1 };
+  case 27: return { ...base, greed_infect: 0.60, use_severity: 0.50, abx_aggression: 0.60, denial_weight: 0.35, randomness: 0.05, rollout_depth: 2 };
+  case 28: return { ...base, greed_infect: 0.60, use_severity: 0.50, abx_aggression: 0.60, denial_weight: 0.35, randomness: 0.05, rollout_depth: 2 };
+  case 29: return { ...base, greed_infect: 0.60, use_severity: 0.50, abx_aggression: 0.60, denial_weight: 0.35, randomness: 0.05, rollout_depth: 2 };
+  case 30: return { ...base, greed_infect: 0.60, use_severity: 0.50, abx_aggression: 0.60, denial_weight: 0.35, randomness: 0.05, rollout_depth: 2 };
+  case 31: return { ...base, greed_infect: 0.65, use_severity: 0.50, abx_aggression: 0.65, denial_weight: 0.40, randomness: 0.05, rollout_depth: 2 };
+  case 32: return { ...base, greed_infect: 0.65, use_severity: 0.50, abx_aggression: 0.65, denial_weight: 0.40, randomness: 0.05, rollout_depth: 2 };
+  case 33: return { ...base, greed_infect: 0.65, use_severity: 0.55, abx_aggression: 0.65, denial_weight: 0.40, randomness: 0.05, rollout_depth: 2 };
+  case 34: return { ...base, greed_infect: 0.65, use_severity: 0.55, abx_aggression: 0.65, denial_weight: 0.40, randomness: 0.05, rollout_depth: 2 };
+  case 35: return { ...base, greed_infect: 0.70, use_severity: 0.55, abx_aggression: 0.65, denial_weight: 0.40, randomness: 0.05, rollout_depth: 2 };
+  case 36: return { ...base, greed_infect: 0.70, use_severity: 0.55, abx_aggression: 0.65, denial_weight: 0.45, randomness: 0.00, rollout_depth: 2 };
+  case 37: return { ...base, greed_infect: 0.70, use_severity: 0.55, abx_aggression: 0.65, denial_weight: 0.45, randomness: 0.00, rollout_depth: 2 };
+  case 38: return { ...base, greed_infect: 0.70, use_severity: 0.55, abx_aggression: 0.65, denial_weight: 0.45, randomness: 0.00, rollout_depth: 2 };
+  case 39: return { ...base, greed_infect: 0.70, use_severity: 0.60, abx_aggression: 0.65, denial_weight: 0.45, randomness: 0.00, rollout_depth: 2 };
 
   case 99: return { ...base, greed_infect: 0.95, use_severity: 0.85, abx_aggression: 0.90, denial_weight: 0.60, randomness: 0.00, rollout_depth: 2 };
   default: return base;
@@ -834,6 +835,7 @@ function getEffectiveCostForInfection(
       id === "ECOLI" ||
       id === "SALM" ||
       id === "SAUR" ||
+      id === "BCER" ||
       id === "CPERF" 
     ) {
       cost = 0;
@@ -1815,10 +1817,12 @@ const [audioUnlocked, setAudioUnlocked] = useState<boolean>(() => {
 // BABEL専用BGM（BGM_MAP.babel）
 // ==============================
 const babelBgmRef = useRef<HTMLAudioElement | null>(null);
+const babelBgmKeyRef = useRef<string | null>(null); // ✅ 追加：今鳴らしてるBABEL BGMキー
 
 function ensureBabelBgm() {
   if (babelBgmRef.current) return babelBgmRef.current;
 
+  // 初期srcはとりあえず babel を入れておく（後で差し替える）
   const src = BGM_MAP["babel"];
   if (!src) {
     console.warn("[BABEL_BGM] missing BGM_MAP['babel']");
@@ -1829,19 +1833,49 @@ function ensureBabelBgm() {
   a.loop = true;
   (a as any).playsInline = true;
   babelBgmRef.current = a;
+  babelBgmKeyRef.current = "babel";
   return a;
 }
 
-function playBabelBgm() {
-  // ✅ 競合防止：TITLEのBGMと、（もし鳴ってるなら）通常BGMを止める
+function playBabelBgmByKey(key: string) {
+  // ✅ 競合防止：TITLEのBGMと通常BGMを止める（あなたの方針そのまま）
   try { stopOpeningBgm?.(); } catch {}
   try { stopBgm?.(); } catch {}
 
   const a = ensureBabelBgm();
   if (!a) return;
 
-  a.volume = bgmVolume; // ✅ 設定値を反映
+  const src = BGM_MAP[key];
+  if (!src) {
+    console.warn(`[BABEL_BGM] missing BGM_MAP['${key}']`);
+    return;
+  }
+
+  // ✅ すでに同じキーが鳴ってるなら何もしない（巻き戻り防止）
+  if (babelBgmKeyRef.current === key && !a.paused && !a.ended) {
+    a.volume = bgmVolume; // 設定反映だけはする
+    return;
+  }
+
+  // ✅ キーが変わるならsrc差し替え → 再生し直し
+  babelBgmKeyRef.current = key;
+
+  try {
+    a.pause();
+    try { a.currentTime = 0; } catch {}
+    // src差し替え（iOS対策で load() も呼ぶ）
+    a.src = src;
+    try { a.load(); } catch {}
+  } catch {}
+
+  a.loop = true;
+  a.volume = bgmVolume;
   a.play().catch((e) => console.warn("[BABEL_BGM] play failed:", e));
+}
+
+// ✅ 互換：既存呼び出しが残ってても動くように
+function playBabelBgm() {
+  playBabelBgmByKey("babel");
 }
 
 function stopBabelBgm() {
@@ -1851,6 +1885,8 @@ function stopBabelBgm() {
     a.pause();
     a.currentTime = 0;
   } catch {}
+  // キーは維持でもOKだが、止めたらnullにするならこっち
+  // babelBgmKeyRef.current = null;
 }
 
 // Ctrl+F: MODE_REF
@@ -1876,31 +1912,103 @@ const [battleSessionId, setBattleSessionId] = useState(0);
 // Ctrl+F: BABEL_CUTSCENE_STEP
 const [babelCutsceneStep, setBabelCutsceneStep] = useState<number>(0);
 
-// ===== BABEL state =====
+// ==============================
+// Ctrl+F: BABEL_PROGRESS_SAFELOAD
+// ==============================
+function clampInt(v: any, min: number, max: number) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return min;
+  const i = Math.floor(n);
+  return Math.min(max, Math.max(min, i));
+}
+
+function normalizeBabelProgress(rawObj: any): BabelProgress {
+  // ✅ maxCleared は 0..MAX_BABEL_FLOORS に強制
+  const maxCleared = clampInt(rawObj?.maxCleared, 0, MAX_BABEL_FLOORS);
+
+  return {
+    maxCleared,
+    seenIntro: !!rawObj?.seenIntro,
+    seenOutro: !!rawObj?.seenOutro,
+    gotSpecial30: !!rawObj?.gotSpecial30,
+    gotSpecial31: !!rawObj?.gotSpecial31,
+  };
+}
+
 const [babelProgress, setBabelProgress] = useState<BabelProgress>(() => {
   try {
     const raw = localStorage.getItem(LS_BABEL_PROGRESS);
-    if (!raw) return { maxCleared: 0, seenIntro: false, seenOutro: false };
+    if (!raw) {
+      return { maxCleared: 0, seenIntro: false, seenOutro: false, gotSpecial30: false, gotSpecial31: false };
+    }
     const j = JSON.parse(raw);
-    return {
-      maxCleared: Number(j?.maxCleared ?? 0) || 0,
-      seenIntro: !!j?.seenIntro,
-      seenOutro: !!j?.seenOutro,
-    };
+    return normalizeBabelProgress(j);
   } catch {
-    return { maxCleared: 0, seenIntro: false, seenOutro: false };
+    return { maxCleared: 0, seenIntro: false, seenOutro: false, gotSpecial30: false, gotSpecial31: false };
   }
 });
 
+// ==============================
+// Ctrl+F: BABEL_PROGRESS_PERSIST_SAFE
+// ==============================
 useEffect(() => {
-  try { localStorage.setItem(LS_BABEL_PROGRESS, JSON.stringify(babelProgress)); } catch {}
+  try {
+    // ✅ 保存する直前に必ず正規化（壊れた値の永続化を防ぐ）
+    const safe = normalizeBabelProgress(babelProgress);
+    localStorage.setItem(LS_BABEL_PROGRESS, JSON.stringify(safe));
+  } catch {}
 }, [babelProgress]);
 
 type BabelDialogKind = null | "INTRO" | "OUTRO";
 const [babelDialog, setBabelDialog] = useState<BabelDialogKind>(null);
 
-type BabelCutsceneKind = null | "ENTER" | "PRE_30" | "PRE_31";
+type BabelCutsceneKind = null | "ENTER" | "PRE_30" | "PRE_31"|"POST_30" | "POST_31";
 const [babelCutscene, setBabelCutscene] = useState<BabelCutsceneKind>(null);
+
+// Ctrl+F: AUDIO_SETTINGS_STATE
+const [bgmVolume, setBgmVolume] = useState<number>(() => {
+  const v = Number(localStorage.getItem("LS_BGM_VOL") ?? "0.8");
+  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
+});
+const [seVolume, setSeVolume] = useState<number>(() => {
+  const v = Number(localStorage.getItem("LS_SE_VOL") ?? "0.8");
+  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
+});
+
+// ==============================
+// Ctrl+F: BABEL_TOAST
+// BABELで一文だけ出す通知（特別報酬など）
+// ==============================
+const [babelToast, setBabelToast] = useState<string | null>(null);
+
+useEffect(() => {
+  if (!babelToast) return;
+  const t = window.setTimeout(() => setBabelToast(null), 2500);
+  return () => window.clearTimeout(t);
+}, [babelToast]);
+
+// Ctrl+F: BABEL_BGM_SWITCH
+useEffect(() => {
+  // BABEL以外に出たらBABEL BGMは止める（好みで）
+  if (mode !== "BABEL") {
+    stopBabelBgm();
+    return;
+  }
+
+  // ✅ 30/31カットシーン中だけ別BGM
+  // BGM_MAP に "babel_pre_30" / "babel_pre_31" を用意する想定
+  if (babelCutscene === "PRE_30") {
+    playBabelBgmByKey("babel_pre_30");
+    return;
+  }
+  if (babelCutscene === "PRE_31") {
+    playBabelBgmByKey("babel_pre_31");
+    return;
+  }
+
+  // 通常のBABEL画面
+  playBabelBgmByKey("babel");
+}, [mode, babelCutscene, bgmVolume]);
 
 // Ctrl+F: TRACE_BABEL_CUTSCENE_SET
 const setBabelCutsceneTrace = (v: BabelCutsceneKind, reason?: string) => {
@@ -1917,8 +2025,15 @@ function getBabelCutsceneBg(kind: BabelCutsceneKind | null): string {
       return IMG_BABEL_BG_30;
     case "PRE_31":
       return IMG_BABEL_BG_31;
+
+    // ✅ POSTも「背景あり」で出す（同じ背景でOKならこれが一番安全）
+    case "POST_30":
+      return IMG_BABEL_BG_30_back;
+    case "POST_31":
+      return IMG_BABEL_BG_31_back;
+
     default:
-      return IMG_BABEL_BG_ENTER; // 保険（nullでも落とさない）
+      return IMG_BABEL_BG_ENTER;
   }
 }
 
@@ -2040,16 +2155,6 @@ useEffect(() => {
   return () => window.clearTimeout(t);
 }, [mode]);
 
-// Ctrl+F: AUDIO_SETTINGS_STATE
-const [bgmVolume, setBgmVolume] = useState<number>(() => {
-  const v = Number(localStorage.getItem("LS_BGM_VOL") ?? "0.8");
-  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
-});
-const [seVolume, setSeVolume] = useState<number>(() => {
-  const v = Number(localStorage.getItem("LS_SE_VOL") ?? "0.8");
-  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
-});
-
 // Ctrl+F: TITLE_ANY_TAP_UNLOCK
 function handleAnyTitleTapUnlock() {
   if (modeRef.current !== "TITLE") return;
@@ -2077,6 +2182,12 @@ useEffect(() => {
 // ✅ 表示用：現在バトルで使っている stageId（ref じゃなく state で持つ）
 const [activeStageId, setActiveStageId] = useState<number>(0);
 
+// Ctrl+F: ACTIVE_STAGE_ID_REF_FOR_BGM
+const activeStageIdRef = React.useRef<number>(0);
+useEffect(() => {
+  activeStageIdRef.current = activeStageId;
+}, [activeStageId]);
+
 // ✅ バトルごとの強制再マウント用
 const [battleMountKey, setBattleMountKey] = useState<number>(0);
 
@@ -2103,22 +2214,6 @@ useEffect(() => {
   // ✅ ここで必ず消費（次のBABEL復帰で誤爆させない）
   babelEnterFromTitleRef.current = false;
 }, [mode]);
-
-// ==============================
-// Ctrl+F: BABEL_BGM_AUTOPLAY
-// BABEL滞在中は babel.mp3 を流す
-// ==============================
-useEffect(() => {
-  if (mode !== "BABEL") {
-    stopBabelBgm();
-    return;
-  }
-
-  // ✅ iOS対策：未解禁なら鳴らさない（ユーザー操作後にTITLE等で解禁される想定）
-  if (!audioUnlocked) return;
-
-  playBabelBgm();
-}, [mode, audioUnlocked]);
 
 /// Ctrl+F: TITLE_BGM
 useEffect(() => {
@@ -2304,13 +2399,38 @@ function getBabelStageId(floor: number): number {
 }
 
 function startBattleFromBabel(floor: number) {
-  // ✅ 返り先は必ずBABEL（勝敗・報酬後に戻す）
+  if (isInputBlockedNow()) return;
+  if (pendingBattle) return;
+
+  const f = Math.max(1, Math.min(MAX_BABEL_FLOORS, floor));
+
+  // ✅ 30F/31F は戦闘前カットシーン（入口だけで処理）
+  if (f === 30) {
+    babelCutsceneNextFloorRef.current = 30;
+    setBabelCutscene("PRE_30");
+    setBabelCutsceneStep(0);
+    return;
+  }
+  if (f === 31) {
+    babelCutsceneNextFloorRef.current = 31;
+    setBabelCutscene("PRE_31");
+    setBabelCutsceneStep(0);
+    return;
+  }
+
+  // ✅ 通常階は本体へ
+  startBattleFromBabelCore(f);
+}
+
+function startBattleFromBabelCore(floor: number) {
+  if (isInputBlockedNow()) return;
+  // ✅ 返り先は必ずBABEL
   rewardReturnRef.current = "BABEL";
 
-  // ✅ バベル画面から戦闘へ行く前に、カットシーン/ダイアログ残骸を必ず消す
-setBabelCutscene(null);
-setBabelCutsceneStep(0);
-setBabelDialog(null);
+  // ✅ 残骸掃除
+  setBabelCutscene(null);
+  setBabelCutsceneStep(0);
+  setBabelDialog(null);
 
   const f = Math.max(1, Math.min(MAX_BABEL_FLOORS, floor));
   const maxUnlock = (babelProgress.maxCleared ?? 0) + 1;
@@ -2322,21 +2442,8 @@ setBabelDialog(null);
 
   babelSelectedFloorRef.current = f;
 
-  // ✅ 30F/31F は戦闘前カットシーン
-  if (f === 30) {
-    babelCutsceneNextFloorRef.current = 30;
-    setBabelCutscene("PRE_30");
-    return;
-  }
-  if (f === 31) {
-    babelCutsceneNextFloorRef.current = 31;
-    setBabelCutscene("PRE_31");
-    return;
-  }
-
   const stageId = getBabelStageId(f);
 
-  // ✅ ステージ→敵デッキ取得（カルテ庫と同じ）
   const st = getStage(stageId);
   const enemyId = String(st.enemyDeckId ?? "").trim();
   if (!enemyId) {
@@ -2345,24 +2452,17 @@ setBabelDialog(null);
     return;
   }
 
-  // ✅ バベル戦もカルテ庫と同じ BattleRequest で統一
-  const req: BattleRequest = {
-    enemyId,
-    stageId,
-    convo: "babel",
-  } as any;
+  const req: BattleRequest = { enemyId, stageId, convo: "babel" } as any;
 
   battleOriginRef.current = "BABEL";
   battleResultCbRef.current = null;
   storyBattleResultCbRef.current = null;
   activeBattleReqRef.current = req;
 
-  // ✅ 表示・演出用（あなたの既存のまま）
   setIntroBanner(`バベルの塔 ${f}F`);
   setActiveStageId(stageId);
   setBattleMountKey(k => k + 1);
 
-  // ✅ いきなりBATTLEに行かず、まずデッキ構築へ（カルテ庫と同じ）
   deckbuildReturnRef.current = "BABEL";
   setPendingBattle(req);
   queuedBattleRef.current = null;
@@ -2371,6 +2471,8 @@ setBabelDialog(null);
 }
 
 function startBattleFromKarteko(stageId: number) {
+  if (isInputBlockedNow()) return;
+  if (isKartekoInputBlockedNow()) return;
   if (pendingBattle) return;
 
   const st = getStage(stageId);
@@ -2384,16 +2486,14 @@ function startBattleFromKarteko(stageId: number) {
     enemyId,
     stageId,
     convo: "karteko",
-    // winGoto/loseGoto は不要（Storyを通らない）
   } as any;
 
-    battleOriginRef.current = "KARTEKO";
-    rewardReturnRef.current = "KARTEKO";
-    battleResultCbRef.current = null;
-    storyBattleResultCbRef.current = null;
-    activeBattleReqRef.current = req;
+  battleOriginRef.current = "KARTEKO";
+  rewardReturnRef.current = "KARTEKO";
+  battleResultCbRef.current = null;
+  storyBattleResultCbRef.current = null;
+  activeBattleReqRef.current = req;
 
-  // ✅ いきなりBATTLEに行かず、まずデッキ構築へ
   deckbuildReturnRef.current = "KARTEKO";
   setPendingBattle(req);
   queuedBattleRef.current = null;
@@ -2492,23 +2592,123 @@ const lastWinnerSigRef = useRef<string>("");
 // =========================
 // Ctrl+F: TAP_ONCE_GUARD
 // =========================
-const tapOnceRef = useRef(0);
-function tapOnce(fn: () => void) {
+const tapOnceTsByScopeRef = useRef<Record<string, number>>({});
+
+function tapOnce(fn: () => void, scope: string = "global", windowMs: number = 350) {
   const now = Date.now();
-  if (now - tapOnceRef.current < 350) return; // 350ms以内の連打/二重発火を無視
-  tapOnceRef.current = now;
+  const last = tapOnceTsByScopeRef.current[scope] ?? 0;
+  if (now - last < windowMs) return;
+  tapOnceTsByScopeRef.current[scope] = now;
   fn();
 }
 
 // =========================
-// Ctrl+F: TITLE_TAP_ONCE
+// Ctrl+F: INPUT_ARM_GUARD
+// 画面遷移直後の“余韻タップ”が次画面に刺さるのを防ぐ
 // =========================
-function onTitleTapOnce() {
-  tapOnce(() => {
-    handleAnyTitleTapUnlock();
-    onTitleTap();
-  });
+const inputBlockUntilRef = useRef<number>(0);
+const [inputShieldVisible, setInputShieldVisible] = useState(false);
+const inputShieldTimerRef = useRef<number | null>(null);
+
+function clearInputShieldTimer() {
+  if (inputShieldTimerRef.current != null) {
+    window.clearTimeout(inputShieldTimerRef.current);
+    inputShieldTimerRef.current = null;
+  }
 }
+
+// =========================
+// Ctrl+F: SELECTION_SCREEN_SHIELD
+// 選択画面に入った直後だけ、1タップで消える透明シールドを置く
+// =========================
+const [kartekoSelectionShield, setKartekoSelectionShield] = useState(false);
+const [babelSelectionShield, setBabelSelectionShield] = useState(false);
+
+function openKartekoWithShield() {
+  blockInputFor(700);
+  armKartekoInput(900);
+  setKartekoSelectionShield(true);
+  setMode("KARTEKO");
+}
+
+function openBabelWithShield() {
+  blockInputFor(700);
+  setBabelSelectionShield(true);
+  setMode("BABEL");
+}
+
+function dismissKartekoSelectionShield(e?: any) {
+  if (e) {
+    markTouch(e);
+    e.preventDefault?.();
+    e.stopPropagation?.();
+  }
+  setKartekoSelectionShield(false);
+}
+
+function dismissBabelSelectionShield(e?: any) {
+  if (e) {
+    markTouch(e);
+    e.preventDefault?.();
+    e.stopPropagation?.();
+  }
+  setBabelSelectionShield(false);
+}
+
+// =========================
+// Ctrl+F: KARTEKO_ARM_GUARD
+// カルテ庫へ戻った直後だけ、相手選択UIを無効化する
+// =========================
+const kartekoArmUntilRef = useRef<number>(0);
+
+function armKartekoInput(ms: number = 900) {
+  kartekoArmUntilRef.current = Date.now() + ms;
+}
+
+function isKartekoInputBlockedNow() {
+  return modeRef.current === "KARTEKO" && Date.now() < kartekoArmUntilRef.current;
+}
+
+function blockInputFor(ms: number) {
+  const until = Date.now() + ms;
+  inputBlockUntilRef.current = until;
+  setInputShieldVisible(true);
+
+  clearInputShieldTimer();
+  inputShieldTimerRef.current = window.setTimeout(() => {
+    if (Date.now() >= inputBlockUntilRef.current) {
+      setInputShieldVisible(false);
+    }
+  }, ms + 30);
+}
+
+function isInputBlockedNow() {
+  return Date.now() < inputBlockUntilRef.current;
+}
+
+function swallowBlockedInput(e: React.SyntheticEvent) {
+  if (!isInputBlockedNow()) return;
+  e.preventDefault();
+  e.stopPropagation();
+}
+
+useEffect(() => {
+  return () => {
+    clearInputShieldTimer();
+  };
+}, []);
+
+// =========================
+// Ctrl+F: ON_TITLE_TAP
+// =========================
+const onTitleTapOnce = () => {
+  // ✅ メニュー出現直後の“同一タップの離し”がボタンに刺さるのを防ぐ
+  titleMenuArmUntilRef.current = Date.now() + TITLE_MENU_ARM_DELAY_MS;
+
+  setTitleRevealed(true);
+  playUiTap(seVolume);
+  unlockAudioByUserGesture();
+};
 
   // Story側から要求される“次に開始すべきバトル”
 const [pendingBattle, setPendingBattle] = useState<BattleRequest | null>(null);
@@ -2520,6 +2720,8 @@ const queuedBattleRef = useRef<{
 } | null>(null);
 
 const bgmRef = useRef<HTMLAudioElement | null>(null);
+// Ctrl+F: BGM_SUPPRESS_REF
+const bgmSuppressedRef = useRef<boolean>(false);
 const bgmKeyRef = useRef<string | null>(null);
 const lastBgmStartRef = useRef<{ key: string; t: number } | null>(null);
 
@@ -2530,6 +2732,14 @@ function playBgmOnce(src: string, key: string) {
   const last = lastBgmStartRef.current;
   if (last && last.key === key && (now - last.t) < 150) return;
   lastBgmStartRef.current = { key, t: now };
+
+    // ★追加：復帰用に「最後に鳴らすべきBGM」を必ず記録
+  {
+    const m = modeRef.current;
+    const rec = { src: String(src), key: String(key) };
+    if (m === "BATTLE" || m === "REWARD") lastBattleBgmRef.current = rec;
+    else lastNormalBgmRef.current = rec;
+  }
 
   // 同じBGMを二重起動しない
   if (bgmKeyRef.current === key && bgmRef.current && !bgmRef.current.paused) return;
@@ -2552,11 +2762,18 @@ function playBgmOnce(src: string, key: string) {
 }
 
 function stopBgm() {
-  if (!bgmRef.current) return;
-  bgmRef.current.pause();
-  try { bgmRef.current.currentTime = 0; } catch {}
-  bgmRef.current = null;
-  bgmKeyRef.current = null;
+  const a = bgmRef.current;
+  if (!a) return;
+
+  // ✅ 止めるだけ。参照は捨てない（復帰のため）
+  try { a.pause(); } catch {}
+
+  // ✅ currentTime=0 は好み。ただし復帰したいなら 0 にしない方が自然
+  // try { a.currentTime = 0; } catch {}
+
+  // ❌ これをやるから復帰不能になる（絶対に消す）
+  // bgmRef.current = null;
+  // bgmKeyRef.current = null;
 }
 
 function playUiTap(vol?: number) {
@@ -2576,6 +2793,72 @@ function playUiTap(vol?: number) {
   a.play().catch(() => {});
 }
 
+// =========================
+// Ctrl+F: SETTINGS_SE_PREVIEW_WEBAUDIO
+// 設定画面のSEプレビュー（確実に鳴るやつ）
+// =========================
+const seCtxRef = useRef<AudioContext | null>(null);
+const seLastPreviewAtRef = useRef(0);
+
+function ensureSeAudioContext(): AudioContext | null {
+  try {
+    const Ctx = (window.AudioContext || (window as any).webkitAudioContext) as any;
+    if (!Ctx) return null;
+    if (!seCtxRef.current) seCtxRef.current = new Ctx();
+    return seCtxRef.current;
+  } catch {
+    return null;
+  }
+}
+
+// ✅ “ユーザー操作”の瞬間に呼ぶ（ここが重要）
+function resumeSeAudioContextByGesture() {
+  const ctx = ensureSeAudioContext();
+  if (!ctx) return;
+  if (ctx.state === "suspended") {
+    ctx.resume().catch(() => {});
+  }
+}
+
+// ✅ スライダー操作のたびに鳴らす（間引きあり）
+function playSePreviewBeep(vol: number) {
+  const ctx = ensureSeAudioContext();
+  if (!ctx) return;
+
+  // 間引き（連続発火で音が潰れるのを防ぐ）
+  const now = Date.now();
+  if (now - seLastPreviewAtRef.current < 90) return;
+  seLastPreviewAtRef.current = now;
+
+  // suspended のままなら鳴らないので、可能なら起こす
+  if (ctx.state === "suspended") {
+    // gesture外だとresumeできない環境もあるので、ここは失敗してもOK
+    ctx.resume().catch(() => {});
+  }
+
+  try {
+    const g = ctx.createGain();
+    g.gain.value = Math.min(1, Math.max(0, vol)) * 0.6; // ちょい控えめ
+
+    const o = ctx.createOscillator();
+    o.type = "sine";
+    o.frequency.value = 880; // ピッ
+
+    o.connect(g);
+    g.connect(ctx.destination);
+
+    const t0 = ctx.currentTime;
+    o.start(t0);
+    o.stop(t0 + 0.06); // 60ms
+
+    // 後始末
+    o.onended = () => {
+      try { o.disconnect(); } catch {}
+      try { g.disconnect(); } catch {}
+    };
+  } catch {}
+}
+
 // ✅ タイトルBGM（opening）
 function ensureOpeningBgm() {
   if (!openingBgmRef.current) {
@@ -2589,6 +2872,10 @@ function ensureOpeningBgm() {
 }
 
 function playOpeningBgm() {
+  if (bgmSuppressedRef.current) {
+  console.log("[BGM] playOpeningBgm suppressed");
+  return;
+}
   const a = ensureOpeningBgm();
   a.volume = bgmVolume;
 
@@ -2605,41 +2892,360 @@ function stopOpeningBgm() {
   try { a.currentTime = 0; } catch {}
 }
 
+// =========================
+// Ctrl+F: RESOLVE_STAGE_BGM_SRC
+// stageからBGM src を確実に引く（key方式も吸収）
+// =========================
+function resolveStageBgmSrc(stageId: number): string | null {
+  try {
+    const st = getStage(stageId) as any;
+
+    // 直src or キー候補
+    const raw: unknown = st?.bgmSrc ?? st?.bgmPath ?? st?.bgm ?? null;
+    if (!raw) return null;
+
+    const s = String(raw);
+
+    // 1) すでにパス/URL/拡張子つき（= 直src）ならそのまま
+    // ※ data: や http(s): も許可
+    if (
+      s.startsWith("http://") ||
+      s.startsWith("https://") ||
+      s.startsWith("data:audio/") ||
+      s.includes("/") ||
+      /\.(mp3|wav|ogg|m4a)$/i.test(s)
+    ) {
+      return encodeURI(s);
+    }
+
+    // 2) キー方式（例: "BGM_10" など）なら BGM_MAP から引く
+    // BGM_MAP がこのスコープに無いなら import して同名で置くこと
+    try {
+      const mapped = (BGM_MAP as any)?.[s];
+      if (mapped) return encodeURI(String(mapped));
+    } catch {
+      // ignore
+    }
+
+    // 3) ここまで来たら解決できない
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 // ==============================
 // Ctrl+F: BACKGROUND_STOP_BGM
 // スマホで「他アプリへ移動 / 画面OFF / タブ裏 / PWAバックグラウンド」になったらBGM停止
+// ＋ visible復帰時に戦闘BGMを確実に復帰（iOSの一瞬hidden対策）
 // ==============================
 useEffect(() => {
-  const stopAllBgm = () => {
-    // ✅ 既存関数だけ使う（ここ以外は触らない）
-    stopOpeningBgm();
-    stopBgm();
+  const stopAllBgm = (why?: string) => {
+    console.log("[BGM] stopAllBgm", why, {
+      hidden: document.hidden,
+      vis: document.visibilityState,
+      t: Date.now(),
+    });
+
+    // stopAllBgm の stopBgm() の直前に追加
+{
+  const a = bgmRef.current;
+  const key = bgmKeyRef.current;
+  if (a?.src && key) {
+    const rec = { src: String(a.src), key: String(key) };
+    lastBattleBgmRef.current = rec; // BATTLE中ならbattleに寄せてもOK
+    if (key.startsWith("BATTLE:")) battleBgmSrcRef.current = rec;
+  }
+}
+
+bgmSuppressedRef.current = true; // ✅ 裏の間は絶対に鳴らさない
+
+stopOpeningBgm();
+stopBabelBgm();   // ✅ 念のため（バベル残骸で鳴る事故を潰す）
+stopBgm();
+
+    // ★重要：バトル中に stop された場合、同一バトルでも復帰できるように「開始ガード」を解除
+    const m = modeRef.current;
+    if (m === "BATTLE" || m === "REWARD") {
+      battleBgmStartedKeyRef.current = null;
+      lastBgmStartRef.current = null;
+    }
+  };
+
+    // ★差し替え：visible復帰時に「今のmodeで鳴るべきBGM」を起こす（STORY含む）
+  const resumeBgmIfNeeded = (why?: string) => {
+  const hidden = document.hidden;
+  const vis = document.visibilityState;
+  const m = modeRef.current;
+
+  const hasAudioUnlocked = !!audioUnlocked;
+  const lastBattle = (typeof lastBattleBgmRef !== "undefined") ? lastBattleBgmRef.current : null;
+  const lastNormal = (typeof lastNormalBgmRef !== "undefined") ? lastNormalBgmRef.current : null;
+  const hasBgmEl = !!bgmRef.current;
+
+  console.log("[BGM] resumeBgmIfNeeded", why, {
+    hidden,
+    vis,
+    mode: m,
+    audioUnlocked: hasAudioUnlocked,
+    hasLastBattle: !!lastBattle,
+    hasLastNormal: !!lastNormal,
+    hasBgmEl,
+    bgmKey: bgmKeyRef.current,
+    t: Date.now(),
+  });
+
+  // ✅ 保険：いま鳴っている/または src を持つBGM要素があるなら
+//    現在modeに合わせて last* を同期して「復帰材料」を確保する
+{
+  const a = bgmRef.current;
+  const key = bgmKeyRef.current;
+  const src = a?.src;
+  if (src && key) {
+    const rec = { src: String(src), key: String(key) };
+    if (m === "BATTLE" || m === "REWARD") lastBattleBgmRef.current = rec;
+    else lastNormalBgmRef.current = rec;
+  }
+}
+
+  if (!hasAudioUnlocked) {
+    console.warn("[BGM] resume abort: audioLocked");
+    return;
+  }
+  if (hidden || vis !== "visible") {
+    console.warn("[BGM] resume abort: not visible", { hidden, vis });
+    return;
+  }
+
+      // ✅ 表に戻って visible が確定したので再生禁止を解除
+bgmSuppressedRef.current = false;
+
+  // TITLEだけはopening
+  if (m === "TITLE") {
+    window.setTimeout(() => {
+      console.log("[BGM] resume: playOpeningBgm");
+      playOpeningBgm();
+    }, 0);
+    return;
+  }
+
+      // ✅ 最優先：戦闘BGMの確定ソース（stageIdに依存しない）
+    if ((m === "BATTLE" || m === "REWARD") && battleBgmSrcRef.current) {
+      const rec = battleBgmSrcRef.current;
+
+      // ガード解除（復帰は通す）
+      battleBgmStartedKeyRef.current = null;
+      lastBgmStartRef.current = null;
+
+      // lastBattleも同期して次回材料を確保
+      lastBattleBgmRef.current = { src: rec.src, key: rec.key };
+
+      console.log("[BGM] resume: battleBgmSrcRef", { key: rec.key, mode: m });
+      playBgmOnce(rec.src, rec.key);
+      return;
+    }
+
+  // ✅ BATTLE/REWARD なのに lastBattle が無いことがある（mode更新タイミングのズレ）
+//    → lastNormal をフォールバックとして使う
+const last =
+  (m === "BATTLE" || m === "REWARD")
+    ? (lastBattle ?? lastNormal)
+    : (lastNormal ?? lastBattle);
+
+  window.setTimeout(() => {
+    // まず last があればそれを再生成で確実に鳴らす
+    if (last) {
+      // ガード解除
+      battleBgmStartedKeyRef.current = null;
+      lastBgmStartRef.current = null;
+
+      console.log("[BGM] resume: playBgmOnce", { key: last.key, mode: m });
+      playBgmOnce(last.src, last.key);
+      return;
+    }
+
+    // last が無いなら、既存要素があれば叩き起こす
+    const a = bgmRef.current;
+    if (a) {
+      a.volume = bgmVolume;
+      a.loop = true;
+      console.log("[BGM] resume: play existing element", { key: bgmKeyRef.current, mode: m });
+      a.play().catch((e) => console.warn("[BGM] existing element play failed", e));
+      return;
+    }
+
+    // ============================
+// Ctrl+F: BGM_BATTLE_HARD_FALLBACK
+// lastもbgm要素も無いのにBATTLE中 → stageIdからBGMを復元して必ず材料を作る
+// ============================
+if ((m === "BATTLE" || m === "REWARD")) {
+  try {
+    const sid = activeStageIdRef.current;
+    const src = resolveStageBgmSrc(sid); // ✅ ここを必ず使う（BGM_MAPも吸収）
+
+    if (src) {
+      const key = `BATTLE:stage:${String(sid)}`;
+
+      // ✅ 復帰材料を必ず作る（これが無いと hasLastBattle:false になる）
+      battleBgmSrcRef.current = { src, key };
+      lastBattleBgmRef.current = { src, key };
+
+      // ガード解除
+      battleBgmStartedKeyRef.current = null;
+      lastBgmStartRef.current = null;
+
+      console.log("[BGM] hard-fallback: play battle bgm from stage", { sid, key });
+      playBgmOnce(src, key);
+      return;
+    }
+  } catch (e) {
+    console.warn("[BGM] hard-fallback failed", e);
+  }
+}
+    console.warn("[BGM] resume skipped: no last and no element", { mode: m });
+  }, 0);
+};
+
+    let visStopTimer: number | null = null;
+  const cancelVisStop = () => {
+    if (visStopTimer != null) {
+      window.clearTimeout(visStopTimer);
+      visStopTimer = null;
+    }
   };
 
   // 1) 標準：タブ裏 / 画面OFF
-  const onVisibilityChange = () => {
-    if (document.hidden || document.visibilityState !== "visible") {
-      stopAllBgm();
-    }
-  };
+const onVisibilityChange = () => {
+  const hidden = document.hidden;
+  const vis = document.visibilityState;
+
+  // ✅ 本当に裏（hidden）に行ったら即停止（タイマー凍結に負けない）
+  if (hidden) {
+    cancelVisStop();
+    stopAllBgm("visibilitychange(hidden:immediate)");
+    return;
+  }
+
+  // ✅ hidden ではないが visible でもない（iOSの一瞬揺れ等）だけ遅延停止
+  if (vis !== "visible") {
+    cancelVisStop();
+    visStopTimer = window.setTimeout(() => {
+      stopAllBgm("visibilitychange(non-visible:delayed)");
+    }, 1200);
+    return;
+  }
+
+  // ✅ visible復帰
+  cancelVisStop();
+  resumeBgmIfNeeded("visibilitychange->visible");
+};
 
   // 2) iOS系：webkit（保険）
-  const onWebkitVisibilityChange = () => {
-    const hidden = (document as any).webkitHidden;
-    const vis = (document as any).webkitVisibilityState;
-    if (hidden || (vis && vis !== "visible")) {
-      stopAllBgm();
-    }
-  };
+const onWebkitVisibilityChange = () => {
+  const hidden = (document as any).webkitHidden;
+  const vis = (document as any).webkitVisibilityState;
+
+  // ✅ hidden は即停止
+  if (hidden) {
+    cancelVisStop();
+    stopAllBgm("webkitvisibilitychange(hidden:immediate)");
+    return;
+  }
+
+  // ✅ non-visible は遅延停止
+  if (vis && vis !== "visible") {
+    cancelVisStop();
+    visStopTimer = window.setTimeout(() => {
+      stopAllBgm("webkitvisibilitychange(non-visible:delayed)");
+    }, 1200);
+    return;
+  }
+
+  // ✅ visible復帰
+  cancelVisStop();
+  resumeBgmIfNeeded("webkitvisibilitychange->visible");
+};
 
   // 3) iOS Safari / BFCache / PWA保険：裏へ回る時に来る
-  const onPageHide = () => stopAllBgm();
+  const onPageHide = () => stopAllBgm("pagehide");
 
   // 4) 端末操作で別アプリへ：blur が入ることがある（保険）
-  const onWindowBlur = () => stopAllBgm();
+// ✅ バトル中に blur が来た = 実質「裏」扱いにして即停止する
+const onWindowBlur = () => {
+  const m = modeRef.current;
+  const hidden = document.hidden;
+  const vis = document.visibilityState;
+
+  console.log("[BGM] window blur", { hidden, vis, mode: m });
+
+  // ✅ BATTLE/REWARD中は blur を「裏」確定として扱う（hiddenが立たない環境があるため）
+  if (m === "BATTLE" || m === "REWARD") {
+    stopAllBgm("blur(force-stop-in-battle)");
+    return;
+  }
+
+  // 通常は従来通り：本当に裏なら止める
+  if (hidden || vis !== "visible") {
+    stopAllBgm("blur(hidden)");
+    return;
+  }
+
+  // ✅ visibleのまま blur される環境では「止めない」（TITLE/STORY等）
+  console.log("[BGM] blur ignored (still visible, non-battle)");
+};
 
   // 5) Chrome系Page Lifecycle（効く環境だけ）
-  const onFreeze = () => stopAllBgm();
+  const onFreeze = () => stopAllBgm("freeze");
+
+  // 6) BFCache復帰（iOS Safariで音が死んだまま戻る保険）
+  const onPageShow = (e: any) => {
+    // visibleなら復帰を試みる
+    resumeBgmIfNeeded(e?.persisted ? "pageshow(bfcache)" : "pageshow");
+  };
+
+  // ============================
+// Ctrl+F: NATIVE_PAUSE_STOP_BGM
+// import不要：Capacitor/Cordova の pause相当で確実に止める
+// ============================
+
+// Cordova pause/resume（Capacitorでも互換レイヤがある場合がある）
+const onCordovaPause = () => stopAllBgm("cordova:pause");
+const onCordovaResume = () => resumeBgmIfNeeded("cordova:resume");
+
+// Capacitor AppState（Plugins.App.addListener があれば使う）
+// ※型エラー回避のため any で取る
+let capRemove: null | (() => void) = null;
+
+const attachCapacitorAppState = () => {
+  try {
+    const w = window as any;
+    const Cap = w?.Capacitor;
+    const Plugins = Cap?.Plugins;
+
+    // 1) Capacitor v2/v3系でよくある形：Capacitor.Plugins.App
+    const AppPlugin = Plugins?.App;
+
+    // 2) もし別の場所に居ても拾う（保険）
+    const AppAlt = w?.App;
+
+    const App = AppPlugin ?? AppAlt;
+    const addListener = App?.addListener;
+
+    if (typeof addListener !== "function") return;
+
+    const sub = addListener.call(App, "appStateChange", (st: any) => {
+      // isActive=false => 裏へ
+      if (!st?.isActive) stopAllBgm("cap:appStateChange(inactive)");
+      else resumeBgmIfNeeded("cap:appStateChange(active)");
+    });
+
+    // removeハンドラ（形式差を吸収）
+    capRemove = () => {
+      try { sub?.remove?.(); } catch {}
+      try { sub?.removeAllListeners?.(); } catch {}
+    };
+  } catch {}
+};
 
   document.addEventListener("visibilitychange", onVisibilityChange);
   document.addEventListener("webkitvisibilitychange", onWebkitVisibilityChange as any);
@@ -2647,6 +3253,14 @@ useEffect(() => {
   window.addEventListener("pagehide", onPageHide);
   window.addEventListener("blur", onWindowBlur);
   window.addEventListener("freeze", onFreeze as any);
+  window.addEventListener("pageshow", onPageShow);
+
+  // ✅ Cordova pause/resume
+document.addEventListener("pause", onCordovaPause as any, false);
+document.addEventListener("resume", onCordovaResume as any, false);
+
+// ✅ Capacitor appStateChange（あれば拾う：依存ゼロ）
+attachCapacitorAppState();
 
   return () => {
     document.removeEventListener("visibilitychange", onVisibilityChange);
@@ -2655,6 +3269,14 @@ useEffect(() => {
     window.removeEventListener("pagehide", onPageHide);
     window.removeEventListener("blur", onWindowBlur);
     window.removeEventListener("freeze", onFreeze as any);
+    window.removeEventListener("pageshow", onPageShow);
+
+    try {
+  document.removeEventListener("pause", onCordovaPause as any, false);
+  document.removeEventListener("resume", onCordovaResume as any, false);
+} catch {}
+
+try { capRemove?.(); } catch {}
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, []);
@@ -2688,6 +3310,40 @@ function unlockAudioByUserGesture() {
   } catch (e) {
     console.warn("[Audio] unlockAudioByUserGesture failed:", e);
   }
+}
+
+// Ctrl+F: BATTLE_AUDIO_GESTURE_BRIDGE
+function onBattleUserGestureForAudio() {
+  // ① iOS対策：ジェスチャー内で unlock + play を投げる
+  unlockAudioByUserGesture();
+
+  // ② 抑止解除（visible復帰直後などの保険）
+  bgmSuppressedRef.current = false;
+
+  // ③ いま戦闘中なら「戦闘BGM」を確実に確定して鳴らす
+  const m = modeRef.current;
+  if (!(m === "BATTLE" || m === "REWARD")) return;
+
+  const sid = activeStageIdRef.current;
+  const src = resolveStageBgmSrc(sid); // ★ここが null だと hasLastBattle:false になる
+  if (!src) {
+    console.warn("[BGM] battle gesture: cannot resolve stage bgm", { sid, stage: getStage(sid) });
+    return;
+  }
+
+  const key = `BATTLE:stage:${String(sid)}`;
+
+  // 復帰材料を必ず作る（ログの hasLastBattle:false を潰す）
+  battleBgmSrcRef.current = { src, key };
+  lastBattleBgmRef.current = { src, key };
+
+  // ガード解除して確実に通す
+  battleBgmStartedKeyRef.current = null;
+  lastBgmStartRef.current = null;
+
+  stopOpeningBgm();
+  stopBgm();
+  playBgmOnce(src, key);
 }
 
 // ==============================
@@ -2788,28 +3444,34 @@ return picked.map((card: any) => ({
 }
 
 // ==============================
-// ⑥ APPLY_REWARD
+// ⑥ APPLY_REWARD（差し替え：BABEL復帰100% / 特別報酬は一文通知のみ）
 // ==============================
 function applyRewardsAndContinue() {
-  console.log("[Reward] rr=", rewardReturnRef.current, "mode=", mode);
-  const rr = rewardReturnRef.current;
-  const goBack: AppMode =
-    rr === "KARTEKO" ? "KARTEKO" :
-    rr === "BABEL"   ? "BABEL"   :
-    "STORY";
+  console.log("[Reward] rr=", rewardReturnRef.current, "mode=", modeRef.current);
 
-  // ✅ まず「didWin」を確実に決める（pendingが無くても winnerRef から復元）
+  const rr: RewardReturn = rewardReturnRef.current;
+
+  // ✅ didWin を確定（refから安全に復元）
   let didWin: boolean | null = null;
-
   if (pendingStoryBattleOutcomeRef.current) {
     didWin = pendingStoryBattleOutcomeRef.current.didWin;
   } else if (rewardWinnerRef.current) {
-    // winnerRef から復元（敗北でpendingが消えても進める）
     didWin = didPlayer0Win(rewardWinnerRef.current);
+  } else {
+    // 最後の保険：battle終了時に保存した値
+    didWin = lastDidWinRef.current === true;
   }
 
-  // ✅ ストーリー導線なら、didWinが確定できた時だけ cb を呼び、呼べた時だけ掃除する
-  if (goBack === "STORY") {
+  // ✅ まず通常報酬を付与（あれば）
+  if (rewardCards && rewardCards.length > 0) {
+    for (const r of rewardCards) addOwnedCard(r.id, 1);
+  }
+  setRewardCards(null);
+
+  // =========================
+  // STORY導線：cbを返す（返せた時だけ掃除）
+  // =========================
+  if (rr === "STORY") {
     const cb = storyBattleResultCbRef.current ?? battleResultCbRef.current;
 
     if (cb && didWin !== null) {
@@ -2824,86 +3486,112 @@ function applyRewardsAndContinue() {
         battleResolvedRef.current = true;
       }
     } else {
-      // ✅ ここが超重要：呼べないのに cb を消すと Story が永遠に待つので「消さない」
-      console.warn("[App] applyRewardsAndContinue: cb or didWin missing; keep cb to avoid STORY deadlock", {
+      console.warn("[Reward] STORY: cb or didWin missing; keep cb to avoid deadlock", {
         hasCb: !!cb,
         didWin,
         hasWinnerRef: !!rewardWinnerRef.current,
       });
-
-      // pending/winnerRef は残す（次のタップ等で復元できるように）
-      // ※ battleResolvedRef は立てない（未解決扱い）
+      // ✅ 呼べないのに掃除しない
     }
-  } else {
-    // KARTEKO/BABEL は Story cb 不要 → 掃除してOK
+
+    // 後始末
+    rewardReturnRef.current = "STORY";
+    battleOriginRef.current = null;
+    activeBattleReqRef.current = null;
+
+    // BABEL残骸掃除（念のため）
+    setBabelCutscene(null);
+    setBabelCutsceneStep(0);
+    setBabelDialog(null);
+
+    setMode("STORY");
+    return;
+  }
+
+  // =========================
+  // KARTEKO導線：そのまま戻る
+  // =========================
+    if (rr === "KARTEKO") {
     pendingStoryBattleOutcomeRef.current = null;
     rewardWinnerRef.current = null;
     storyBattleResultCbRef.current = null;
     battleResultCbRef.current = null;
     battleResolvedRef.current = true;
+
+    rewardReturnRef.current = "STORY";
+    battleOriginRef.current = null;
+    activeBattleReqRef.current = null;
+
+    // BABEL残骸掃除（念のため）
+    setBabelCutscene(null);
+    setBabelCutsceneStep(0);
+    setBabelDialog(null);
+    openKartekoWithShield();
+    return;
   }
 
-  // ✅ 報酬付与（あれば）
-  if (rewardCards && rewardCards.length > 0) {
-    for (const r of rewardCards) addOwnedCard(r.id, 1);
+    // =========================
+  // BABEL導線：必ず階選択へ戻す + 30/31勝利時は毎回POST表示
+  // =========================
+  {
+    const floor = babelSelectedFloorRef.current;
+    const win = didWin === true;
+
+    // ✅ BABEL系残骸は掃除（ただし勝利なら直後にPOSTを入れ直す）
+    setBabelCutscene(null);
+    setBabelCutsceneStep(0);
+    setBabelDialog(null);
+
+    if (win) {
+      // ✅ 勝利なら進捗更新
+      setBabelProgress(prev => {
+        const nextMax = Math.max(prev.maxCleared ?? 0, floor);
+        return { ...prev, maxCleared: nextMax };
+      });
+
+      // ✅ 30/31の特別カード付与（初回だけ）は既存通り
+      if (floor === 30) {
+        setBabelProgress(prev => {
+          if (prev.gotSpecial30) return prev;
+          addOwnedCard(String(BABEL_SPECIAL_30), 1);
+          return { ...prev, gotSpecial30: true };
+        });
+
+        // ✅ ここが本丸：30F勝利なら毎回POST_30を出す
+        setBabelCutsceneStep(0);
+        setBabelCutscene("POST_30");
+      }
+
+      if (floor === 31) {
+        setBabelProgress(prev => {
+          if (prev.gotSpecial31) return prev;
+          addOwnedCard(String(BABEL_SPECIAL_31), 1);
+          return { ...prev, gotSpecial31: true };
+        });
+
+        // ✅ ここが本丸：31F勝利なら毎回POST_31を出す
+        setBabelCutsceneStep(0);
+        setBabelCutscene("POST_31");
+      }
+    }
+
+    // ✅ Story cb等はBABELでは不要なので掃除
+    pendingStoryBattleOutcomeRef.current = null;
+    rewardWinnerRef.current = null;
+    storyBattleResultCbRef.current = null;
+    battleResultCbRef.current = null;
+    battleResolvedRef.current = true;
+
+    rewardReturnRef.current = "STORY";
+    battleOriginRef.current = null;
+    activeBattleReqRef.current = null;
+
+    // ✅ 入口ENTERを誤爆させない
+    babelEnterFromTitleRef.current = false;
+
+    openBabelWithShield();
+    return;
   }
-  setRewardCards(null);
-
-  // ===== return to BABEL =====
-if (rewardReturnRef.current === "BABEL") {
-  const floor = babelSelectedFloorRef.current;
-  const didWin = lastDidWinRef.current === true;
-
-  // いったん掃除
-  setBabelDialog(null);
-  setBabelCutscene(null);
-  setBabelCutsceneStep(0);
-
-  if (didWin) {
-    // 進捗更新
-    setBabelProgress(prev => {
-      const nextMax = Math.max(prev.maxCleared ?? 0, floor);
-      return { ...prev, maxCleared: nextMax };
-    });
-
-    // ===============================
-    // ★ 特別報酬カットシーン発火
-    // ===============================
-    if (floor === 39 && !babelProgress.gotSpecial30) {
-      setBabelCutscene("PRE_30");
-      setBabelCutsceneStep(0);
-      babelCutsceneNextFloorRef.current = 30;
-    }
-
-    if (floor === 40 && !babelProgress.gotSpecial31) {
-      setBabelCutscene("PRE_31");
-      setBabelCutsceneStep(0);
-      babelCutsceneNextFloorRef.current = 31;
-    }
-
-    // OUTRO
-    if (floor >= MAX_BABEL_FLOORS && !babelProgress.seenOutro) {
-      setBabelDialog("OUTRO");
-    }
-  }
-
-  babelEnterFromTitleRef.current = false;
-  setMode("BABEL");
-  return;
-}
-
-  // ✅ 後始末（ここはあなたの既存方針を維持）
-  rewardReturnRef.current = "STORY";
-  battleOriginRef.current = null;
-  activeBattleReqRef.current = null;
-  rewardWinnerRef.current = null;
-
-  // ✅ 戦闘後復帰で cutscene 残骸があると ENTER が出るので掃除
-setBabelCutscene(null);
-setBabelCutsceneStep(0);
-setBabelDialog(null);
-
-  setMode(goBack);
 }
 
 // Ctrl+F: onStartBattleFromStory
@@ -3000,6 +3688,15 @@ const stageAiLevel = Number.isFinite(stage.aiLevel) ? (stage.aiLevel as number) 
 const startedBattleKeyRef = useRef<string | null>(null);
 const battleBgmStartedKeyRef = useRef<string | null>(null);
 
+// Ctrl+F: LAST_BATTLE_BGM_MEM
+const lastBattleBgmRef = useRef<{ src: string; key: string } | null>(null);
+
+// Ctrl+F: BATTLE_BGM_SRC_REF
+const battleBgmSrcRef = useRef<{ src: string; key: string } | null>(null);
+
+// Ctrl+F: LAST_NORMAL_BGM_MEM
+const lastNormalBgmRef = useRef<{ src: string; key: string } | null>(null);
+
 useEffect(() => {
   // BATTLEを抜けたらキーをリセット（次の戦闘が始まらない事故防止）
   if (mode !== "BATTLE") {
@@ -3007,6 +3704,16 @@ useEffect(() => {
     return;
   }
   if (!pendingBattle) return;
+
+  // =========================
+// Ctrl+F: BATTLE_UI_CLEAN_BEFORE_START
+// =========================
+setBattleResultWinner(null);
+rewardWinnerRef.current = null;
+pendingStoryBattleOutcomeRef.current = null;
+setRewardCards(null);
+battleResolvedRef.current = false;
+lastWinnerSigRef.current = "";
 
   // Ctrl+F: RESOLVE_STAGE_ID が既にある前提
 const stageId = resolveStageId(pendingBattle);
@@ -3045,21 +3752,25 @@ battleResolvedRef.current = false; // ✅ 新バトル開始
   setGame(prev => startBattleFromRequest(prev, pendingBattle));
 
   // ✅ 追加：BGMは「このバトル開始キーにつき1回だけ」鳴らす
-const st = getStage(stageId);
-const bgmSrc = (st as any)?.bgmSrc || (st as any)?.bgm || (st as any)?.bgmPath || null;
+// ✅ 戦闘BGMは「絶対に」srcを確定させる
+const src = resolveStageBgmSrc(stageId);
+const bgmKey = `BATTLE:${key}`;
 
-if (bgmSrc) {
-  const bgmKey = `BATTLE:${key}`; // ← keyは既に作ってるやつ（enemyId|stageId|...）
-  if (battleBgmStartedKeyRef.current !== bgmKey) {
-    battleBgmStartedKeyRef.current = bgmKey;
+// ✅ playする/しないに関係なく「復帰材料」を毎回残す
+if (src) {
+  battleBgmSrcRef.current = { src, key: bgmKey };
+  lastBattleBgmRef.current = { src, key: bgmKey };
+} else {
+  // srcが取れないステージがあるなら、ここでログを出して潰す
+  console.warn("[BGM] stage has no bgm src/key mapping", { stageId, stage: getStage(stageId) });
+}
 
-    // 念押し：TITLE側BGMは必ず殺す
-    stopOpeningBgm();
-    // 念押し：battle側も必ず止めてから
-    stopBgm();
-
-    playBgmOnce(encodeURI(String(bgmSrc)), bgmKey);
-  }
+// ✅ srcが取れた時だけ鳴らす（取れないなら“鳴らせない”ので原因をログで確定させる）
+if (src && battleBgmStartedKeyRef.current !== bgmKey) {
+  battleBgmStartedKeyRef.current = bgmKey;
+  stopOpeningBgm();
+  stopBgm();
+  playBgmOnce(src, bgmKey);
 }
 
   // ✅ 開始処理を走らせたので消す
@@ -3189,6 +3900,9 @@ if (!startedBattleKeyRef.current) return;
   // 勝者判定
   const by = (game.winner as any)?.by;
   const didP0Win = (typeof by === "number") ? (by === 0) : false;
+
+  // ✅ 追加：REWARD後に参照できるよう保存
+lastDidWinRef.current = didP0Win;
 
   // ✅ 報酬カード準備（勝利だけ/敗北はなし）
   if (didP0Win) {
@@ -5728,7 +6442,7 @@ if (traits?.includes("HCAP_state")) {
 if (actorIndex === 1) {
   next.log.push("相手：伏せカードを配置");
 } else {
-  next.log.push(`🃏 ${p.name}: 『${card.name ?? "不明"}』を伏せカードとして配置`);
+  next.log.push(`${p.name}: 『${card.name ?? "不明"}』を伏せカードとして配置`);
 }
 
     // ★ 相手プレイヤーが伏せたときだけ、カード裏面を2秒フラッシュ
@@ -6561,17 +7275,21 @@ function useAssistByHandIndex(handIndex: number, isAI: boolean) {
       return next;
     }
 
-    // ICU/死菌：同ターン使用禁止（あなたのロジック踏襲）
-    if (rawId === "ASSIST_KILLED_GERM" || rawId === "ASSIST_ICU") {
-      p.flags = p.flags ?? ({} as any);
-      const nowTurnNoRaw = (p.flags as any).turnNo ?? 0;
-      const nowTurnNo = Math.max(1, nowTurnNoRaw);
-      const entered = (c as any)._enteredHandTurn ?? 1;
-      if (entered === nowTurnNo) {
-        next.log.push("⛔ ICU入室/死菌 は手札に加わったターンは使用できません（次のターンから使用可）");
-        return next;
-      }
+    // ICU/死菌：同ターン使用禁止
+if (rawId === "ASSIST_KILLED_GERM" || rawId === "ASSIST_ICU") {
+  p.flags = p.flags ?? ({} as any);
+  const nowTurnNoRaw = (p.flags as any).turnNo ?? 0;
+  const nowTurnNo = Math.max(1, nowTurnNoRaw);
+  const entered = (c as any)._enteredHandTurn ?? 1;
+
+  if (entered === nowTurnNo) {
+    // ✅ 人間だけログを出す。AIは黙って不使用
+    if (!isAI) {
+      next.log.push("⛔ ICU入室/死菌 は手札に加わったターンは使用できません（次のターンから使用可）");
     }
+    return next;
+  }
+}
 
     if (rawId === "ASSIST_TBCAT") {
       next.log.push("てべ猫：観賞用です");
@@ -7513,38 +8231,55 @@ if (next.current === 0) {
   });
 }
 
+function retireBattle() {
+  if (game.winner) return;
+  setPendingAssist(null);
+
+  setGame((prev) => {
+    const next = cloneGame(prev) as Game;
+    next.winner = { type: "RETIRE", by: 1 };
+    next.log = [...(next.log ?? []), "🏳️ イッチはリタイアした。"];
+    return next;
+  });
+}
+
+// Ctrl+F: BABEL_POST_REWARD_REF
+const babelPostRewardRef = useRef<null | "POST_30" | "POST_31">(null);
+
 // Ctrl+F: STEP6_HANDLE_BATTLE_RESULT
 function handleBattleResult_STEP6(w: Winner) {
   const didWin = didPlayer0Win(w);
 
   lastDidWinRef.current = didWin;
 
-  // ✅ BABEL導線なら、ここで報酬を決め打ちして REWARDへ
+ // ✅ BABEL導線なら、ここで「通常報酬だけ」REWARDへ（特別報酬は内部付与→BABEL復帰後にPOST表示）
 if (rewardReturnRef.current === "BABEL") {
   const floor = babelSelectedFloorRef.current;
 
   // 通常報酬（例：3枚）※枚数は好きに
   const normal = generateBattleRewards(3);
 
-  // 特別報酬（勝利時・1回だけ）
-  let special: RewardCard[] = [];
+  // ✅ 特別報酬（勝利時・各1回だけ）は「内部付与」だけして、REWARDには載せない
   if (didWin) {
     if (floor === 30 && !babelProgress.gotSpecial30) {
-  special = makeFixedReward(BABEL_SPECIAL_30);
-  setBabelProgress(p => ({ ...p, gotSpecial30: true }));
-}
+      addOwnedCard(BABEL_SPECIAL_30, 1); // ✅ 内部付与
+      setBabelProgress(p => ({ ...p, gotSpecial30: true }));
+      babelPostRewardRef.current = "POST_30"; // ✅ BABEL復帰後に背景＋一文
+    }
 
-if (floor === 31 && !babelProgress.gotSpecial31) {
-  special = makeFixedReward(BABEL_SPECIAL_31);
-  setBabelProgress(p => ({ ...p, gotSpecial31: true }));
-}
+    if (floor === 31 && !babelProgress.gotSpecial31) {
+      addOwnedCard(BABEL_SPECIAL_31, 1);
+      setBabelProgress(p => ({ ...p, gotSpecial31: true }));
+      babelPostRewardRef.current = "POST_31";
+    }
   }
 
-  setRewardCards([...normal, ...special]);
+  // ✅ REWARD画面には通常報酬だけ出す（要望どおり“特別”は出さない）
+  setRewardCards(normal);
+
   setMode("REWARD");
   return;
 }
-
   // ① Story 側へ結果を返す（必ず一度だけ）
   const cb = battleResultCbRef.current;
   battleResultCbRef.current = null;
@@ -7682,19 +8417,22 @@ function aiDoOneAction_profiled(g: Game): boolean {
       return undefined;
     }
 
-    function pickAbxActivationForAI(next: Game, me: any) {
+  function pickAbxActivationForAI(next: Game, me: any) {
   const facedown = Array.isArray(me.facedown) ? me.facedown : [];
   const idx = facedown.findIndex((c: any) => c && c.type === "antibiotic");
-  if (idx < 0) return null; // ✅ 無ければnull（ここ重要）
+  if (idx < 0) return null;
 
   const meIdx = next.current as PlayerIndex;
+  const oppIdx = (meIdx === 0 ? 1 : 0) as PlayerIndex;
 
   const baseSim = cloneGame(next);
+  baseSim.current = oppIdx; // ★追加
   simulateOpponentWorstReply(baseSim);
   const baseScore = evaluateGameForAI(baseSim, meIdx);
 
   const sim = cloneGame(next);
-  const opp = sim.players[(meIdx === 0 ? 1 : 0) as PlayerIndex];
+  sim.current = oppIdx; // ★追加
+  const opp = sim.players[oppIdx];
 
   for (const o of ORGANS) {
     const inf = opp.field?.[o]?.infections ?? [];
@@ -7708,10 +8446,7 @@ function aiDoOneAction_profiled(g: Game): boolean {
   simulateOpponentWorstReply(sim);
   const abxScore = evaluateGameForAI(sim, meIdx);
 
-  // ✅ 良いなら「見つけたidx」を返す（0固定は禁止）
   if (abxScore > baseScore) return { facedownIndex: idx };
-
-  // ✅ 悪いなら撃たない
   return null;
 }
 
@@ -7779,6 +8514,16 @@ function willHaveSpareCost(me: any): boolean {
   }
 
   return cost > maxSpend;
+}
+
+function opponentLikelyHasAbx(opp: any): boolean {
+  const hand = Array.isArray(opp?.hand) ? opp.hand : [];
+  const facedown = Array.isArray(opp?.facedown) ? opp.facedown : [];
+
+  const handHasAbx = hand.some((c: any) => c?.type === "antibiotic");
+  const facedownHasAbx = facedown.some((c: any) => c?.type === "antibiotic");
+
+  return handHasAbx || facedownHasAbx;
 }
 
     // ==============================
@@ -7916,20 +8661,51 @@ function scheduleAssistEffect(next: Game, me: any, card: any) {
     }
 
     function tryPlaceAbxFacedownOnce(next: Game, me: any): boolean {
-      const abx = me.hand.find((c: any) => c.type === "antibiotic");
-      if (!abx) return false;
+  const abx = me.hand.find((c: any) => c.type === "antibiotic");
+  if (!abx) return false;
 
-      const need = (abx as any).cost ?? 1;
-      if ((me.cost ?? 0) < need) return false;
+  // ✅ 仕様：伏せコストは一律 1
+  const NEED_FACEDOWN = 1;
 
-      me.cost -= need;
-      me.facedown.push(abx);
-      me.hand = me.hand.filter((x: any) => x !== abx);
+  if ((me.cost ?? 0) < NEED_FACEDOWN) return false;
 
-      next.log.push(`${me.name} は伏せカードを配置した`);
-      acted = true;
-      return true;
+  me.cost -= NEED_FACEDOWN;
+  me.facedown.push(abx);
+  me.hand = me.hand.filter((x: any) => x !== abx);
+
+  next.log.push(`${me.name} は伏せカードを配置した`);
+  acted = true;
+  return true;
+}
+
+function tryPlaceAllergyFacedownOnce(next: Game, me: any, opp: any): boolean {
+  const oppAbxIds = new Set(
+    (Array.isArray(opp?.hand) ? opp.hand : [])
+      .filter((c: any) => c?.type === "antibiotic")
+      .map((c: any) => String(c.id))
+  );
+
+  const allergy = (me.hand ?? []).find((c: any) => {
+    if (!(c && c.type === "state" && c.subtype === "allergy" && c.face_down === true)) {
+      return false;
     }
+    const cancel = Array.isArray(c.cancel_abx) ? c.cancel_abx.map(String) : [];
+    return cancel.some((id: string) => oppAbxIds.has(id));
+  });
+
+  if (!allergy) return false;
+
+  const need = Number((allergy as any).cost ?? 0);
+  if ((me.cost ?? 0) < need) return false;
+
+  me.cost -= need;
+  me.facedown.push(allergy);
+  me.hand = me.hand.filter((x: any) => x !== allergy);
+
+  next.log.push(`${me.name} はアレルギーカードを伏せた`);
+  acted = true;
+  return true;
+}
 
     // ==============================
     // setGame 本体（ここはこの1つだけ）
@@ -7992,6 +8768,13 @@ if ((me.cost ?? 0) <= 0) {
       // ===== 0) ASSIST_DR 最優先 =====
 if (!acted) {
   if (tryPlayAssistById(next, me, "ASSIST_DR")) return next;
+}
+
+// ---- アレルギー伏せ ----
+const allergyRate = mode === "BLOCK" ? 0.35 : 0.12;
+
+if (!acted && opponentLikelyHasAbx(opp) && (rnd() < allergyRate)) {
+  if (tryPlaceAllergyFacedownOnce(next, me, opp)) return next;
 }
 
 // ===== 0.5) 余剰コストが出そうなら ABX を伏せる =====
@@ -8384,20 +9167,21 @@ const onBattleResultTap = () => {
           battleResolvedRef.current = true;
         }
       }
+      blockInputFor(520);
       setMode("STORY");
       return;
     }
 
     if (rr === "BABEL") {
-      setBabelCutscene(null);
-      setBabelCutsceneStep(0);
-      setBabelDialog(null);
-      babelEnterFromTitleRef.current = false;
-      setMode("BABEL");
-      return;
-    }
+  setBabelCutscene(null);
+  setBabelCutsceneStep(0);
+  setBabelDialog(null);
+  babelEnterFromTitleRef.current = false;
+  openBabelWithShield();
+  return;
+}
 
-    setMode("KARTEKO");
+    openKartekoWithShield();
     return;
   }
 
@@ -8417,6 +9201,46 @@ const onTitleTap = () => {
   playUiTap(seVolume);
   unlockAudioByUserGesture();
 };
+
+// =========================
+// Ctrl+F: TITLE_TOUCH_GUARD
+// =========================
+const TITLE_CLICK_GUARD_MS = 450; // 350〜500でOK（端末差吸収）
+
+function markTitleTouch() {
+  lastTitleTouchTsRef.current = Date.now();
+}
+
+// =========================
+// Ctrl+F: TITLE_MENU_ARM_GUARD
+// =========================
+const titleMenuArmUntilRef = useRef<number>(0);
+const TITLE_MENU_ARM_DELAY_MS = 550; // 450〜650で調整可
+
+function shouldDropTitleClickFromTouch() {
+  return Date.now() - lastTitleTouchTsRef.current < TITLE_CLICK_GUARD_MS;
+}
+
+// =========================
+// Ctrl+F: IS_TOUCH_DEVICE
+// =========================
+const isTouchDevice =
+  typeof window !== "undefined" &&
+  (("ontouchstart" in window) || (navigator.maxTouchPoints ?? 0) > 0);
+
+const lastTitleTouchTsRef = useRef(0);
+
+function isInteractiveEl(t: EventTarget | null) {
+  const el = t as HTMLElement | null;
+  return !!el?.closest?.("button,a,input,textarea,select,label,[role='button']");
+}
+
+// =========================
+// Ctrl+F: BATTLE_RENDER_GUARD
+// =========================
+const isBattleReady =
+  mode !== "BATTLE" ||
+  ((game as any)?.sessionId === battleSessionId);
 
 return (
   <ErrorBoundary>
@@ -8452,38 +9276,53 @@ return (
 >
 
     {/* ===== BOOT (てべ猫GAMES ロゴ) ===== */}
-    {mode === "BOOT" && (
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 12000,
-          background: "#fff",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: "opacity 700ms ease",
-          opacity: bootPhase === "out" ? 0 : 1,
-          pointerEvents: "auto",
-          userSelect: "none",
-        }}
-        onTouchStart={(e) => { e.preventDefault(); e.stopPropagation(); skipBootToTitle(); }}
-        onClick={(e) => { e.preventDefault(); e.stopPropagation(); skipBootToTitle(); }}
-      >
-        <img
-          src={IMG_BOOT_LOGO}
-          alt="てべ猫GAMES"
-          draggable={false}
-          style={{
-            width: 600,
-            height: "auto",
-            userSelect: "none",
-            pointerEvents: "none",
-            filter: "drop-shadow(0 16px 40px rgba(0,0,0,0.65))",
-          }}
-        />
-      </div>
-    )}
+{mode === "BOOT" && (
+  <div
+    style={{
+      position: "absolute",
+      inset: 0,
+      zIndex: 12000,
+      background: "#fff",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      transition: "opacity 700ms ease",
+      opacity: bootPhase === "out" ? 0 : 1,
+      pointerEvents: "auto",
+      userSelect: "none",
+      touchAction: "manipulation", // ✅ TITLEと同じ方針
+    }}
+    onTouchStart={(e) => {
+      // ✅ TITLE同様：touch→click二重を潰す
+      markTitleTouch();
+      e.preventDefault();
+      e.stopPropagation();
+
+      tapOnce(() => skipBootToTitle());
+    }}
+    onClick={(e) => {
+      e.stopPropagation();
+
+      // ✅ touch直後の合成clickを捨てる
+      if (shouldDropTitleClickFromTouch()) return;
+
+      tapOnce(() => skipBootToTitle());
+    }}
+  >
+    <img
+      src={IMG_BOOT_LOGO}
+      alt="てべ猫GAMES"
+      draggable={false}
+      style={{
+        width: 600,
+        height: "auto",
+        userSelect: "none",
+        pointerEvents: "none",
+        filter: "drop-shadow(0 16px 40px rgba(0,0,0,0.65))",
+      }}
+    />
+  </div>
+)}
 
     {mode === "TITLE" && (
   <div
@@ -8500,16 +9339,34 @@ return (
       gap: 18,
       overflow: "hidden",
       isolation: "isolate",
-      touchAction: "manipulation", // ★追加
+      touchAction: "manipulation",
     }}
-    onTouchStart={(e) => {
-      e.stopPropagation();
-      tapOnce(() => onTitleTap());
-    }}
-    onClick={(e) => {
-      e.stopPropagation();
-      tapOnce(() => onTitleTap());
-    }}
+    onTouchStart={
+  titleRevealed
+    ? undefined
+    : (e) => {
+        // ✅ これが無いと「touch→click」が二重で来る
+        markTitleTouch();
+
+        // ✅ ここで preventDefault すると合成click自体が出にくくなる（TITLEはボタン押す前なのでOK）
+        e.preventDefault();
+        e.stopPropagation();
+
+        tapOnce(() => onTitleTapOnce());
+      }
+}
+onClick={
+  titleRevealed
+    ? undefined
+    : (e) => {
+        e.stopPropagation();
+
+        // ✅ touch直後の合成clickを捨てる（これが本命）
+        if (shouldDropTitleClickFromTouch()) return;
+
+        tapOnce(() => onTitleTapOnce());
+      }
+}
   >
 
         {/* 背景 */}
@@ -8595,6 +9452,20 @@ return (
               alignItems: "stretch",
             }}
             onClick={(e) => e.stopPropagation()}
+    onTouchStartCapture={(e) => {
+      // ✅ メニュー出現直後は“同一タップの離し”を吸収
+      if (Date.now() < titleMenuArmUntilRef.current) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }}
+    onClickCapture={(e) => {
+      // ✅ iOS/Androidの合成clickもここで吸収
+      if (Date.now() < titleMenuArmUntilRef.current) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }}
           >
             {/* ===== 初回（名前未登録） ===== */}
             {!playerName && !isLoop2 && (
@@ -8643,7 +9514,30 @@ return (
 >
   はじめから
 </button>
-               
+          {continueVisible && (
+      <button
+        style={btnStyle}
+        onClick={(e) => {
+          e.stopPropagation();
+          playUiTap(seVolume);
+          continueWeek(continueTarget); // ✅ lastActiveに追従（W2→W1分岐もOK）
+        }}
+      >
+        つづきから
+      </button>
+    )}
+
+<button
+                  style={btnStyle}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    unlockAudioByUserGesture();
+                    playUiTap(seVolume);
+                    openKartekoWithShield();
+                  }}
+                >
+                  カルテ庫
+                </button>     
 
                 <button
                   style={btnStyle}
@@ -8662,15 +9556,22 @@ return (
 {playerName && isLoop2 && (
   <>
     <button
-      style={btnStyle}
-      onClick={(e) => {
-        e.stopPropagation();
-        playUiTap(seVolume);
-        startNewWeek2();
-      }}
-    >
-      はじめから（２週目）
-    </button>
+  style={btnStyle}
+  onClick={(e) => {
+    e.stopPropagation();
+    playUiTap(seVolume);
+
+    openConfirm(
+      "進行中のデータを消して、2週目を最初から開始しますか？",
+      () => {
+        closeConfirm();
+        startNewWeek2(); // ※ この中で「2週目のセーブを消す」実装になってる前提
+      }
+    );
+  }}
+>
+  はじめから（２週目）
+</button>
 
     {continueVisible && (
       <button
@@ -8691,7 +9592,7 @@ return (
                     e.stopPropagation();
                     unlockAudioByUserGesture();
                     playUiTap(seVolume);
-                    setMode("KARTEKO");
+                    openKartekoWithShield();
                   }}
                 >
                   カルテ庫
@@ -8705,7 +9606,7 @@ return (
         babelEnterFromTitleRef.current = true;
         setBabelCutsceneStep(0);
         setBabelCutscene(null);
-        setMode("BABEL");
+        openBabelWithShield();
       }}
     >
       バベルの塔
@@ -8927,8 +9828,8 @@ return (
     </div>
 
     {mode === "SETTINGS" && (
-      <div style={{ position: "absolute", inset: 0, zIndex: 11500, background: "rgba(0,0,0,0.92)", color: "#fff", padding: 24 }}>
-        <div style={{ width: 1000, margin: "0 auto" }}>
+      <div style={{ position: "absolute", inset: 0, zIndex: 11500, background: "rgba(0,0,0,0.92)", color: "#fff", padding: 24, overflowY: "auto", WebkitOverflowScrolling: "touch", }}>
+        <div style={{ width: 1000, maxWidth: "100%", margin: "0 auto" }}>
           <div style={{ fontSize: 42, fontWeight: 900, marginBottom: 30 }}>設定</div>
 
           <div style={{ marginBottom: 40 }}>
@@ -8951,18 +9852,24 @@ return (
           <div style={{ marginBottom: 60 }}>
             <div style={{ fontSize: 36,fontWeight: 500, marginBottom: 10 }}>SE音量：{Math.round(seVolume * 100)}%</div>
             <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.01}
-              value={seVolume}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setSeVolume(v);
-                playUiTap(v);
-              }}
-              style={{transform: "scaleY(2.0)", width: "100%" }}
-            />
+    type="range"
+    min={0}
+    max={1}
+    step={0.01}
+    value={seVolume}
+    onChange={(e) => {
+      const v = Number((e.target as HTMLInputElement).value);
+      setSeVolume(v);
+
+      // ✅ BGMと同じ：触ったら鳴らす（プレビュー）
+      // ※ iOS等で「未解禁」なら鳴らないので、ここで解禁だけ試す
+      if (!audioUnlocked) {
+        unlockAudioByUserGesture(); // 既存関数をそのまま使う
+      }
+      playUiTap(v);
+    }}
+    style={{ transform: "scaleY(2.0)", width: "100%" }}
+  />
           </div>
 
           <div style={{ marginBottom: 40 }}>
@@ -9063,9 +9970,25 @@ return (
 
     {/* BATTLE/REWARD 層 */}
     {(mode === "BATTLE" || mode === "REWARD") && (
-      <div key={`battle-layer:${activeStageId}`} // ✅ modeを外してREWARDでもunmountしない
-        style={{ position: "absolute", inset: 0, zIndex: 9000 }}
-      >
+  // =========================
+  // Ctrl+F: BATTLE_RENDER_GUARD_APPLY
+  // BATTLEに入った直後の「前回盤面フラッシュ」を物理的に封殺
+  // =========================
+  (mode === "BATTLE" && !isBattleReady) ? (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 9000,
+        background: "#000",
+        pointerEvents: "none", // 入力は通さない（次フレームで本体が出る）
+      }}
+    />
+  ) : (
+    <div
+      key={`battle-layer:${activeStageId}`} // ✅ modeを外してREWARDでもunmountしない（あなたの方針維持）
+      style={{ position: "absolute", inset: 0, zIndex: 9000 }}
+    >
         <GameBoardWithModals
           key={`battle-${battleMountKey}`}
           game={game}
@@ -9079,6 +10002,7 @@ return (
           isSeverity={ui_isSeverity}
           isOrganTargetedSeverity={ui_isOrganTargetedSeverity}
           endTurn={endTurn}
+          onRetire={retireBattle}
           onPlayInfection={(o, opts) => playInfection(o, opts)}
           onPlaceStateMix={(o) => placeStateMix(o)}
           onPlaceSeverity={(o) => placeSeverity(o)}
@@ -9167,15 +10091,24 @@ return (
       background: "transparent",
       pointerEvents: "auto",
       cursor: "pointer",
-      touchAction: "manipulation", // ★重要
+      touchAction: "manipulation",
     }}
     onTouchStart={(e) => {
       e.stopPropagation();
-      tapOnce(() => onBattleResultTap());
+
+      // ✅ 追加：touch→click二重の根を断つ
+      markTouch(e);
+      e.preventDefault(); // ← これが効く（合成clickが出にくくなる）
+
+      tapOnce(() => onBattleResultTap(), "battleResult");
     }}
     onClick={(e) => {
       e.stopPropagation();
-      tapOnce(() => onBattleResultTap());
+
+      // ✅ 追加：touch直後の合成clickを捨てる（本命）
+      if (Date.now() - lastTouchTsRef.current < 350) return;
+
+      tapOnce(() => onBattleResultTap(), "battleResult");
     }}
   />
 )}
@@ -9196,11 +10129,13 @@ return (
     }}
     onTouchStart={(e) => {
       e.stopPropagation();
-      tapOnce(() => applyRewardsAndContinue());
+      markTouch(e);
+      tapOnce(() => applyRewardsAndContinue(), "reward");
     }}
     onClick={(e) => {
       e.stopPropagation();
-      tapOnce(() => applyRewardsAndContinue());
+      if (Date.now() - lastTouchTsRef.current < 350) return;
+      tapOnce(() => applyRewardsAndContinue(), "reward");
     }}
   >
 
@@ -9266,13 +10201,82 @@ return (
           </div>
         )}
       </div>
+      )
     )}
 
     {mode === "KARTEKO" && (
-      <div style={{ position: "absolute", inset: 0, zIndex: 11500, background: "#000", color: "#fff" }}>
-        <KartekoScreen onBack={() => setMode("TITLE")} onSelectStage={(sid) => startBattleFromKarteko(sid)} />
-      </div>
-    )}
+  <div
+    style={{
+      position: "absolute",
+      inset: 0,
+      zIndex: 11500,
+      background: "#000",
+      color: "#fff",
+      touchAction: "manipulation",
+    }}
+    onPointerDownCapture={(e) => {
+      if (!(isInputBlockedNow() || isKartekoInputBlockedNow())) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }}
+    onPointerUpCapture={(e) => {
+      if (!(isInputBlockedNow() || isKartekoInputBlockedNow())) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }}
+    onTouchStartCapture={(e) => {
+      if (!(isInputBlockedNow() || isKartekoInputBlockedNow())) return;
+      markTouch(e);
+      e.preventDefault();
+      e.stopPropagation();
+    }}
+    onTouchEndCapture={(e) => {
+      if (!(isInputBlockedNow() || isKartekoInputBlockedNow())) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }}
+    onClickCapture={(e) => {
+      if (!(isInputBlockedNow() || isKartekoInputBlockedNow())) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }}
+  >
+    {kartekoSelectionShield && (
+  <div
+    style={{
+      position: "absolute",
+      inset: 0,
+      zIndex: 2147483647,
+      background: "transparent",
+      pointerEvents: "auto",
+      touchAction: "manipulation",
+      cursor: "pointer",
+    }}
+    onTouchStart={(e) => {
+      dismissKartekoSelectionShield(e);
+    }}
+    onClick={(e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (Date.now() - lastTouchTsRef.current < 350) return;
+      setKartekoSelectionShield(false);
+    }}
+  />
+)}
+    <KartekoScreen
+  onBack={() => {
+    if (kartekoSelectionShield) return;
+    if (isInputBlockedNow() || isKartekoInputBlockedNow()) return;
+    setMode("TITLE");
+  }}
+  onSelectStage={(sid) => {
+    if (kartekoSelectionShield) return;
+    if (isInputBlockedNow() || isKartekoInputBlockedNow()) return;
+    startBattleFromKarteko(sid);
+  }}
+/>
+  </div>
+)}
 
     {mode === "BABEL" && (
   <div style={{ position: "absolute", inset: 0, zIndex: 11500, background: "#000", color: "#fff" }}>
@@ -9300,7 +10304,7 @@ return (
       style={{
         position: "absolute",
         inset: 0,
-        background: "linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.85))",
+        background: "linear-gradient(to bottom, rgba(0,0,0,0.18), rgba(0,0,0,0.65))",
         pointerEvents: "none",
         zIndex: 1,
       }}
@@ -9343,21 +10347,11 @@ return (
                 key={floor}
                 disabled={!unlocked}
                 onClick={() => {
-                  playUiTap(seVolume);
-                  if (floor === 30) {
-                babelCutsceneNextFloorRef.current = 30;
-                setBabelCutscene("PRE_30");
-                setBabelCutsceneStep(0);
-               return;
-               }
-                  if (floor === 31) {
-                babelCutsceneNextFloorRef.current = 31;
-                setBabelCutscene("PRE_31");
-                setBabelCutsceneStep(0);
-               return;
-               }
-               startBattleFromBabel(floor);
-                }}
+  if (babelSelectionShield) return;
+  if (isInputBlockedNow()) return;
+  playUiTap(seVolume);
+  startBattleFromBabel(floor);
+}}
                 style={{
                   padding: "16px 10px",
                   borderRadius: 14,
@@ -9379,6 +10373,31 @@ return (
         </div>
       </div>
 
+{babelToast && (
+  <div
+    style={{
+      position: "absolute",
+      left: 0,
+      right: 0,
+      top: 16,
+      margin: "0 auto",
+      width: "fit-content",
+      maxWidth: 900,
+      padding: "10px 14px",
+      borderRadius: 12,
+      background: "rgba(0,0,0,0.75)",
+      color: "#fff",
+      fontSize: 18,
+      fontWeight: 800,
+      zIndex: 99999,
+      pointerEvents: "none",
+      whiteSpace: "nowrap",
+    }}
+  >
+    {babelToast}
+  </div>
+)}
+
 {mode === "BABEL" && babelCutscene && (() => {
   // ✅ ここにセリフ（ページ）を定義：30Fは好きなだけ増やせる
   const SCRIPT: Record<NonNullable<BabelCutsceneKind>, { speaker: string; lines: string[] }> = {
@@ -9393,15 +10412,11 @@ return (
       speaker: "？？？",
       lines: [
         "来たか……イッチ……",
-        "どうだ、この世界は美しいだろう？",
-        "はるか昔に、１匹のネコとこの世界を旅したのを思い出す\n儂はこの世界で生まれた初めてにして最後の勇者だった……",
-        "主の世界も、きっと然（しか）るべき美しさを宿しておるのだろうな",
-        "……主、複雑な顔をしておる",
-        "主は……いや主達はその美しさを知りつつも醜いことばかりに目がいってしまっているだけかもしれんな",
-        "この世界の人間には儂も含めて皆役割がある。いや人間だけではない。\nモンスターもまた然り。その存在には、すべからく“意味”がある。",
-        "儂には、それが正しいかどうか判断する倫理を持ち合わせておらぬ。\nただ……主の世界では、自らの役割を“選ぶ”ことができるのだな。",
-        "少し羨ましい",
-        "だが儂は、儂の役割を全うさせていただこう。\nそれが儂の矜持であり、美しさである。",
+        "どうだ、このレギュレアの世界は美しいだろう？",
+        "こうしていると、はるか昔に１匹のネコとこの世界を旅したのを思い出す\n儂はこの世界で生まれた初めてにして最後の勇者だった……",
+        "この世界の人間には儂も含めて皆役割がある。\nいや人間だけではない。モンスターもまた然り。\nその存在には、すべからく“意味”がある。",
+        "儂には、それが正しいかどうか判断する倫理を持ち合わせておらぬ。\nただ……主の世界では、自らの役割を“選ぶ”ことができるのだな。\nそれは、少し羨ましい",
+        "だが儂は、儂の役割を全うする。\nそれが儂の矜持であり、美しさである。",
         "来い、イッチ。\nこれが最後の手ほどきだ！",
       ],
     },
@@ -9412,7 +10427,19 @@ return (
         "そんなことばっかやってないで、仕事しなさい！",
       ],
     },
-  };
+     POST_30: {
+    speaker: "ナレーション",
+    lines: [
+      "特別報酬を獲得した！",
+    ],
+  },
+  POST_31: {
+    speaker: "ナレーション",
+    lines: [
+      "特別報酬を獲得した！",
+    ],
+  },
+};
 
   const pack = SCRIPT[babelCutscene];
   const step = Math.max(0, Math.min(babelCutsceneStep, pack.lines.length - 1));
@@ -9425,32 +10452,65 @@ return (
       return;
     }
 
-    // ✅ 最終ページ：従来の挙動
-    if (babelCutscene === "ENTER") {
-      setBabelProgress(p => ({ ...p, seenIntro: true }));
-      setBabelCutscene(null);
-      setBabelCutsceneStep(0);
-      return;
-    }
+    // 最終ページ：従来の挙動
+if (babelCutscene === "ENTER") {
+  setBabelProgress(p => ({ ...p, seenIntro: true }));
+  setBabelCutscene(null);
+  setBabelCutsceneStep(0);
+  return;
+}
 
-    // PRE_30 / PRE_31：演出→その階の戦闘開始
-    const f = babelCutsceneNextFloorRef.current;
-    setBabelCutscene(null);
-    setBabelCutsceneStep(0);
-    babelCutsceneNextFloorRef.current = null;
-    if (typeof f === "number") startBattleFromBabel(f);
+// ✅ 追加：POST_30 / POST_31 は「閉じるだけ」（戦闘開始しない）
+if (babelCutscene === "POST_30" || babelCutscene === "POST_31") {
+  setBabelCutscene(null);
+  setBabelCutsceneStep(0);
+
+  // ✅ 最後のタップがフロア選択に刺さらないようにする
+  blockInputFor(700);
+  setBabelSelectionShield(true);
+  return;
+}
+
+// PRE_30 / PRE_31：演出→その階の戦闘開始（既存のまま）
+const f = babelCutsceneNextFloorRef.current;
+setBabelCutscene(null);
+setBabelCutsceneStep(0);
+babelCutsceneNextFloorRef.current = null;
+if (typeof f === "number") startBattleFromBabelCore(f);
   };
 
-  return (
+    return (
     <div
-      onTouchStart={onAdvance}
-      style={{
-        position: "absolute",
-        inset: 0,
-        zIndex: 14000,
-        cursor: "pointer",
-      }}
-    >
+  style={{
+    position: "absolute",
+    inset: 0,
+    zIndex: 14000,
+    cursor: "pointer",
+    pointerEvents: "auto",
+    touchAction: "manipulation", // ✅ 既存方針に合わせる
+  }}
+  onTouchStart={(e) => {
+    e.stopPropagation();
+    markTouch(e);                 // ✅ 既存ガードに乗せる
+    tapOnce(() => onAdvance());   // ✅ 既存ガードに乗せる
+  }}
+  onClick={(e) => {
+    e.stopPropagation();
+
+    // ✅ 既存方針：タッチ直後に生成される click を捨てる（＝二重タップ化の根本）
+    if (Date.now() - lastTouchTsRef.current < 350) return;
+
+    tapOnce(() => onAdvance());   // ✅ 既存ガード
+  }}
+  role="button"
+  tabIndex={0}
+  onKeyDown={(e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      tapOnce(() => onAdvance());
+    }
+  }}
+>
       {/* ✅ 背景を“カットシーンでも”確実に出す（BABEL画面の背景とは独立して安全） */}
       <img
         src={getBabelCutsceneBg(babelCutscene)}
@@ -9464,16 +10524,6 @@ return (
           objectFit: "cover",
           opacity: 0.95,
           userSelect: "none",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* 暗幕 */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.90))",
           pointerEvents: "none",
         }}
       />
@@ -9511,6 +10561,28 @@ return (
     </div>
   );
 })()}
+{babelSelectionShield && !babelCutscene && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 2147483647,
+            background: "transparent",
+            pointerEvents: "auto",
+            touchAction: "manipulation",
+            cursor: "pointer",
+          }}
+          onTouchStart={(e) => {
+            dismissBabelSelectionShield(e);
+          }}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (Date.now() - lastTouchTsRef.current < 350) return;
+            setBabelSelectionShield(false);
+          }}
+        />
+      )}
   </div>
   </div>
 )}

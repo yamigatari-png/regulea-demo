@@ -9,6 +9,14 @@ type Card = any;
 type Player = any;
 type Game = any;
 
+// ★ 安全スイッチ（消さずにOFFにできる）
+const FEATURES = {
+  helpXlsx: true,
+  tutorial: true,
+  flashPortal: true,     // これを false にすれば createPortal 演出だけ止められる
+  se: true,
+} as const;
+
 const hasTag = (c: any, tag: string): boolean => {
   const tags = c?.tags;
   return Array.isArray(tags) && tags.includes(tag);
@@ -160,7 +168,7 @@ const ModalBase: React.FC<{
         >
           <button
             onClick={onClose}
-            className="absolute right-2 top-2 z-10 rounded-full w-9 h-9 grid place-content-center bg-slate-100 hover:bg-slate-200"
+            className="absolute right-2 top-2 z-10 rounded-full w-12 h-12 grid place-content-center bg-slate-100 hover:bg-slate-200"
             aria-label="Close"
           >
             ×
@@ -453,7 +461,7 @@ const maxImgW = Math.floor(
             border: "none",
             background: "rgba(0,0,0,0.55)",
             color: "#fff",
-            fontSize: 22,
+            fontSize: 30,
           }}
           aria-label="Close"
         >
@@ -652,7 +660,7 @@ const renderOrganButtons = (
     // “縦が埋まったら次の列” を grid で再現するための高さ設計
     const COL_MAX_H = 280;      // ボタン群の表示上限（縦スクロール禁止）
     const ROW_GAP = 8;          // 行間
-    const BTN_H = 44;           // ボタン高さ（概算でOK：padding込み想定）
+    const BTN_H = 46;           // ボタン高さ（概算でOK：padding込み想定）
     const rowsPerCol = Math.max(
       1,
       Math.floor((COL_MAX_H + ROW_GAP) / (BTN_H + ROW_GAP))
@@ -1043,6 +1051,7 @@ type Props = {
   isOrganTargetedSeverity: (c: any) => boolean;
 
   endTurn: () => void;
+  onRetire: () => void;
   onPlayInfection: (o: Organ, opts?: { ignoreCost?: boolean }) => void;
   onPlaceStateMix: (o: Organ) => void;
   onPlaceSeverity: (o?: Organ) => void;
@@ -1107,6 +1116,7 @@ export default function GameBoardWithModals(props: Props) {
     isSeverity,
     isOrganTargetedSeverity,
     endTurn,
+    onRetire,
     onPlayInfection,
     onPlaceStateMix,
     onPlaceSeverity,
@@ -1346,7 +1356,10 @@ useEffect(() => {
   const FIRST_PLAYER_NAME = "イッチ";
   // ★ 追加：敵名（表示だけ。ゲーム状態は弄らない）
 
-// ===== BGM =====
+
+// ✅ GameBoard側で「戦闘→勝敗BGM」まで面倒を見る（Appが壊れててもここで鳴る）
+const BOARD_CONTROLS_BGM = true;
+
 const bgmRef = useRef<HTMLAudioElement | null>(null);
 const bgmStartedRef = useRef(false);
 
@@ -1361,12 +1374,18 @@ useEffect(() => {
 // ★ 追加：裏に回ったとき用（直前まで鳴ってたか）
 const bgmWasPlayingRef = useRef(false);
 
+// ★ 追加：BGMは本来鳴っているべきか（ブラウザが勝手に止めても true のまま）
+const bgmShouldPlayRef = useRef(false);
+
 const stopBGM = () => {
   const a = bgmRef.current;
   if (!a) return;
+
   try {
-    // 「直前まで鳴ってたか」を覚える（再開用）
-    bgmWasPlayingRef.current = !a.paused && !a.ended;
+    // ✅ “実際に鳴ってたか”は信用しない
+    // 「開始済み」かつ「勝敗確定してない」なら、復帰後に再生を試みるべき
+    bgmWasPlayingRef.current = bgmShouldPlayRef.current;
+
     a.pause();
   } catch {}
 };
@@ -1387,6 +1406,32 @@ const resumeBGMIfNeeded = () => {
   } catch {}
 };
 
+useEffect(() => {
+  if (!BOARD_CONTROLS_BGM) return;
+
+  const onVis = () => {
+    if (document.hidden) stopBGM();
+    else resumeBGMIfNeeded();
+  };
+
+  const onPageHide = () => stopBGM();
+  const onPageShow = () => resumeBGMIfNeeded();
+
+  document.addEventListener("visibilitychange", onVis);
+  window.addEventListener("pagehide", onPageHide);
+  window.addEventListener("pageshow", onPageShow);
+  window.addEventListener("blur", stopBGM);
+  window.addEventListener("focus", resumeBGMIfNeeded);
+
+  return () => {
+    document.removeEventListener("visibilitychange", onVis);
+    window.removeEventListener("pagehide", onPageHide);
+    window.removeEventListener("pageshow", onPageShow);
+    window.removeEventListener("blur", stopBGM);
+    window.removeEventListener("focus", resumeBGMIfNeeded);
+  };
+}, [BOARD_CONTROLS_BGM]);
+
 const startBGM = () => {
   const a = bgmRef.current;
   if (!a) return;
@@ -1394,6 +1439,9 @@ const startBGM = () => {
   if (bgmStartedRef.current) return;
   bgmStartedRef.current = true;
 
+    // ✅ “鳴らすべき”状態にする（裏に回っても維持）
+  bgmShouldPlayRef.current = true;
+  
   a.loop = true;
   a.volume = 0.35;
   a.muted = false;
@@ -1411,31 +1459,6 @@ const startBGM = () => {
     bgmStartedRef.current = false;
   }
 };
-
-// ★ 追加：アプリが裏（非表示）になったらBGMを止める
-useEffect(() => {
-  const onVis = () => {
-    if (document.hidden) {
-      stopBGM();
-    } else {
-      // 表に戻ったら「直前まで鳴ってた場合のみ」再開
-      resumeBGMIfNeeded();
-    }
-  };
-
-  const onPageHide = () => stopBGM(); // iOS Safari 対策
-  const onBlur = () => stopBGM();     // 念のため（タブ切替など）
-
-  document.addEventListener("visibilitychange", onVis);
-  window.addEventListener("pagehide", onPageHide);
-  window.addEventListener("blur", onBlur);
-
-  return () => {
-    document.removeEventListener("visibilitychange", onVis);
-    window.removeEventListener("pagehide", onPageHide);
-    window.removeEventListener("blur", onBlur);
-  };
-}, []);
 
   const [handOpen, setHandOpen] = useState(false);
   const [facedownOpen, setFacedownOpen] = useState(false);
@@ -1701,7 +1724,6 @@ useEffect(() => {
 }, [forceHandIndex]); // hand を外す（重要）
 
   const onClickHand = (i: number) => {
-    startBGM();
     
     if (debugOppManual && game.current !== controllerIdx) return;
 
@@ -2252,16 +2274,21 @@ useEffect(() => {
 
     // ★ 勝敗でBGM切替（勝利/敗北が確定した瞬間）
 useEffect(() => {
-  if (!game.winner) return;
+  if (!BOARD_CONTROLS_BGM) return;
+
+  // ✅ 勝敗が消えたら戦闘BGMへ戻す（次バトルにも安全）
+  if (!game.winner) {
+    setBgmSrc(BGM_BATTLE);
+    return;
+  }
 
   if (isDraw) {
-    // 引き分けは好みで（戦闘BGMのまま等）
     setBgmSrc(BGM_BATTLE);
     return;
   }
 
   setBgmSrc(humanWin ? BGM_WIN : BGM_LOSE);
-}, [game.winner, isDraw, humanWin]);
+}, [BOARD_CONTROLS_BGM, game.winner, isDraw, humanWin]);
 
 // ★ BGM制御：ループ、src差替え、再生
 useEffect(() => {
@@ -3023,7 +3050,9 @@ useEffect(() => {
   return () => clearTimeout(t);
 }, [fx?.discard?.ts]);
 
-  return (
+const [retireConfirmOpen, setRetireConfirmOpen] = useState(false);
+
+return (
   <div
     className="w-full h-full relative overflow-hidden"
     style={{
@@ -3049,7 +3078,7 @@ useEffect(() => {
            {/* キャラ */}
             <div
         className="absolute left-[15%] z-[5] pointer-events-none"
-        style={{ top: isMd ? "26%" : "27%" }}
+        style={{ top: isMd ? "26%" : "26%" }}
       >
         <img
           src={stage.meAvatar}
@@ -3062,7 +3091,7 @@ useEffect(() => {
 
             <div
         className="absolute right-[24%] z-[5] pointer-events-none"
-        style={{ top: isMd ? "10%" : "22%" }}
+        style={{ top: isMd ? "10%" : "12%" }}
       >
         <img
           src={stage.oppAvatar}
@@ -3248,6 +3277,13 @@ useEffect(() => {
                   >
                     伏せ一覧 ({uiFacedown.length})
                   </button>
+                  <button
+  onClick={() => setRetireConfirmOpen(true)}
+  disabled={!!game.winner}
+  className="px-3 py-1.5 rounded border text-xs bg-emerald-50 border-emerald-200 text-emerald-800 disabled:opacity-40"
+>
+  リタイア
+</button>
                 </div>
               </div>
 
@@ -3755,6 +3791,36 @@ useEffect(() => {
   </div>
 </ModalBase>
 
+{retireConfirmOpen && (
+  <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60">
+    <div className="bg-white rounded-2xl px-6 py-5 shadow-2xl text-center max-w-sm w-[90%]">
+      <div className="text-lg font-bold mb-3">本当にリタイアしますか？</div>
+      <div className="text-sm opacity-70 mb-5">
+        リタイアすると、その時点で敗北になります。
+      </div>
+
+      <div className="flex justify-center gap-3">
+        <button
+          onClick={() => setRetireConfirmOpen(false)}
+          className="px-4 py-2 rounded border bg-white text-sm"
+        >
+          いいえ
+        </button>
+
+        <button
+          onClick={() => {
+  onRetire();
+  setRetireConfirmOpen(false);
+}}
+          className="px-4 py-2 rounded bg-rose-700 text-white text-sm"
+        >
+          はい
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
             {/* 勝利表示 */}
       {game.winner && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60">
@@ -3771,12 +3837,14 @@ useEffect(() => {
               className="mx-auto mb-3 max-w-xs w-full h-auto rounded-xl"
             />
             <div className="text-lg font-bold mb-1">
-              {isDraw
-                ? "引き分けです"
-                : humanWin
-                ? "あなたの勝ちです"
-                : "あなたの負けです"}
-            </div>
+  {isDraw
+    ? "引き分けです"
+    : humanWin
+    ? "あなたの勝ちです"
+    : game.winner?.type === "RETIRE"
+    ? "あなたはリタイアしました"
+    : "あなたの負けです"}
+</div>
             <div className="text-xs opacity-70 leading-relaxed">
               {game.winner.type === "IS15" && "※ IS15 到達で決着しました"}
               {game.winner.type === "CURE" && "※ 感染ゼロ(治癒勝利)で決着しました"}
@@ -3784,6 +3852,7 @@ useEffect(() => {
                 "※ デッキアウト判定で決着しました"}
               {game.winner.type === "DECKOUT_DRAW" &&
                 "※ デッキアウト判定の引き分けです"}
+              {game.winner.type === "RETIRE" && "※ リタイアにより敗北しました"}
               <br />
             </div>
           </div>

@@ -24,7 +24,7 @@ export const onRequest: PagesFunction = async ({ request, env, next }) => {
     });
   }
 
-  let decoded = "";
+  let decoded = ""; 
   try {
     decoded = atob(auth.slice("Basic ".length));
   } catch {
